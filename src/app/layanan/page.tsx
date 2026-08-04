@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import {
   Fuel,
   Shield,
@@ -165,6 +166,59 @@ const projects = [
   },
 ];
 
+const galleryPhotos = [
+  {
+    src: "/images/IMG-20260804-WA0006.jpg",
+    alt: "Fabrikasi tangki penyimpanan di workshop Migas Stell",
+    caption: "Fabrikasi Tangki Penyimpanan",
+  },
+  {
+    src: "/images/IMG-20260804-WA0008.jpg",
+    alt: "Proses pengelasan tangki industri",
+    caption: "Proses Pengelasan",
+  },
+  {
+    src: "/images/IMG-20260804-WA0009.jpg",
+    alt: "Tangki BBM dalam proses fabrikasi",
+    caption: "Tangki BBM",
+  },
+  {
+    src: "/images/IMG-20260804-WA0010.jpg",
+    alt: "Pekerjaan erection tangki di lapangan proyek",
+    caption: "Erection Tangki",
+  },
+  {
+    src: "/images/IMG-20260804-WA0011.jpg",
+    alt: "Skid tank fabrikasi siap kirim",
+    caption: "Skid Tank",
+  },
+  {
+    src: "/images/IMG-20260804-WA0012.jpg",
+    alt: "Tangki solar industri dalam pengerjaan",
+    caption: "Tangki Solar Industri",
+  },
+  {
+    src: "/images/IMG-20260804-WA0013.jpg",
+    alt: "Detail pengelasan dan finishing tangki",
+    caption: "Detail Pengelasan",
+  },
+  {
+    src: "/images/IMG-20260804-WA0014.jpg",
+    alt: "Tangki pendam dan tangki volume kecil",
+    caption: "Tangki Pendam",
+  },
+  {
+    src: "/images/IMG-20260804-WA0015.jpg",
+    alt: "Pressure vessel fabrikasi workshop",
+    caption: "Pressure Vessel",
+  },
+  {
+    src: "/images/IMG-20260804-WA0016.jpg",
+    alt: "Instalasi piping dan tangki di lokasi proyek",
+    caption: "Instalasi Proyek",
+  },
+];
+
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
@@ -262,8 +316,41 @@ export default function LayananPage() {
           </div>
         </section>
 
+        {/* ===================== GALLERY PHOTOS ====================== */}
+        <section className="py-20 md:py-28 bg-slate-50">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <SectionHeading
+              badge="Dokumentasi Proyek"
+              title="Galeri Foto Fabrikasi & Pemasangan"
+              description="Dokumentasi proses fabrikasi tangki, pengelasan, erection, dan instalasi di workshop serta lapangan proyek kami."
+            />
+
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 md:gap-4">
+              {galleryPhotos.map((photo, i) => (
+                <FadeIn key={photo.src} delay={i * 0.05}>
+                  <div className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-110"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                    <div className="absolute bottom-0 left-0 right-0 p-3 translate-y-2 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
+                      <p className="text-xs font-semibold text-white leading-tight">
+                        {photo.caption}
+                      </p>
+                    </div>
+                  </div>
+                </FadeIn>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* ===================== INDUSTRIES SERVED ====================== */}
-        <section className="bg-slate-50 py-20 md:py-28">
+        <section className="bg-white py-20 md:py-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <SectionHeading
               badge="Industri yang Kami Layani"

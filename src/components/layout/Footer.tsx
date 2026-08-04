@@ -126,12 +126,16 @@ export default function Footer() {
         <div className="text-xs text-slate-600 leading-relaxed max-w-4xl mb-6">
           <p>
             Migas Stell adalah kontraktor fabrikasi tangki migas yang melayani
-            pembuatan tangki penyimpanan, oil storage tank, fuel tank, pressure
-            vessel, piping, dan instalasi tangki industri di Kalimantan
-            (Balikpapan, Samarinda, Bontang, Tarakan), Papua (Sorong, Fakfak,
-            Teluk Bintuni), Sulawesi (Makassar, Morowali, Luwuk, Donggala),
-            Timor-Leste (Dili), serta wilayah industri migas lainnya di Indonesia.
-            Steel tank fabrication Indonesia terpercaya.
+            pembuatan tangki penyimpanan, tangki migas Pertamina, tangki avtur bridge,
+            tangki refueller, tangki BBM, tangki merah putih, tangki biru putih, tangki
+            solar industri, tangki minyak, tangki industri, tangki storage, tangki
+            custom, tangki gas LPG, tangki kapsul, tangki pendam, tangki ber tekanan
+            tinggi, tangki semi bottom, tangki full bottom, skid tank, pressure vessel,
+            piping, dan instalasi tangki industri di Kalimantan (Balikpapan, Samarinda,
+            Bontang, Tarakan), Papua (Sorong, Fakfak, Teluk Bintuni), Sulawesi
+            (Makassar, Morowali, Luwuk, Donggala), Timor-Leste (Dili), serta wilayah
+            industri migas lainnya di Indonesia. Steel tank fabrication Indonesia
+            terpercaya.
           </p>
         </div>
 

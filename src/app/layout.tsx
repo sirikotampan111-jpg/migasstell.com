@@ -17,8 +17,27 @@ export const metadata: Metadata = {
   title:
     "Migas Stell - Pembuatan Tangki Migas & Fabrikasi Tangki Industri Indonesia",
   description:
-    "Migas Stell menyediakan layanan fabrikasi tangki penyimpanan, oil storage tank, fuel tank, pressure vessel, piping, dan instalasi tangki industri untuk sektor migas, LNG, petrokimia, refinery, energi, dan manufaktur di seluruh Indonesia serta Timor-Leste.",
+    "Migas Stell menyediakan layanan fabrikasi tangki migas Pertamina, tangki BBM, tangki avtur, tangki solar industri, tangki gas LPG, skid tank, pressure vessel, piping, dan instalasi tangki industri untuk sektor migas, LNG, petrokimia, refinery, energi, dan manufaktur di seluruh Indonesia serta Timor-Leste.",
   keywords: [
+    "tangki migas Pertamina",
+    "tangki avtur bridge",
+    "tangki refueller",
+    "tangki BBM",
+    "tangki merah putih",
+    "tangki biru putih",
+    "tangki solar industri",
+    "tangki minyak",
+    "tangki industri",
+    "tangki storage",
+    "tangki custom",
+    "tangki gas LPG",
+    "tangki kapsul",
+    "tangki pendam",
+    "tangki volume 1",
+    "tangki ber tekanan tinggi",
+    "tangki semi bottom",
+    "tangki full bottom",
+    "skidtank",
     "pembuatan tangki migas",
     "fabrikasi tangki Balikpapan",
     "storage tank Bontang",
@@ -46,7 +65,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Migas Stell - Pembuatan Tangki Migas untuk Proyek Industri",
     description:
-      "Layanan fabrikasi tangki penyimpanan, oil storage tank, pressure vessel, piping di Kalimantan, Papua, Sulawesi & Timor-Leste.",
+      "Layanan fabrikasi tangki migas Pertamina, tangki BBM, tangki avtur, tangki solar, skid tank, pressure vessel, piping di Kalimantan, Papua, Sulawesi & Timor-Leste.",
     siteName: "Migas Stell",
     type: "website",
     images: ["/images/hero-bg.png"],
