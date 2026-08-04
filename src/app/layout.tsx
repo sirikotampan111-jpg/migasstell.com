@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Migas Stell" }],
   icons: {
-    icon: "/logo.svg",
+    icon: "/images/logo-migasstell.png",
   },
   openGraph: {
     title: "Migas Stell - Pembuatan Tangki Migas untuk Proyek Industri",

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Droplets, MapPin, Phone, Mail } from "lucide-react";
+import Image from "next/image";
+import { MapPin, Phone, Mail } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 export default function Footer() {
@@ -12,9 +13,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <div className="w-9 h-9 rounded-lg bg-amber-600 flex items-center justify-center">
-                <Droplets className="w-5 h-5 text-white" />
-              </div>
+              <Image
+                src="/images/logo-migasstell.png"
+                alt="Migas Stell Logo"
+                width={36}
+                height={36}
+                className="rounded-lg object-contain"
+              />
               <span className="text-lg font-bold text-white">
                 Migas <span className="text-amber-500">Stell</span>
               </span>
@@ -101,7 +106,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                Balikpapan, Kaltim
+                Jl. Mojosari - Pacet No.Km. 4, Mojojejer, Pesanggrahan, Kec. Kutorejo, Kabupaten Mojokerto, Jawa Timur 61383
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-amber-500" />

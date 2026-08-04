@@ -4,7 +4,8 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Menu, X, Phone, Droplets } from "lucide-react";
+import Image from "next/image";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -44,9 +45,13 @@ export default function Navbar() {
     >
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-9 h-9 rounded-lg bg-amber-600 flex items-center justify-center">
-            <Droplets className="w-5 h-5 text-white" />
-          </div>
+          <Image
+            src="/images/logo-migasstell.png"
+            alt="Migas Stell Logo"
+            width={36}
+            height={36}
+            className="rounded-lg object-contain"
+          />
           <span
             className={`text-lg font-bold tracking-tight transition-colors ${
               scrolled || !isHome ? "text-slate-900" : "text-white"

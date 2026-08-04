@@ -348,7 +348,7 @@ export default function KontakPage() {
                             Lokasi Proyek
                           </label>
                           <Input
-                            placeholder="Contoh: Balikpapan, Kaltim"
+                            placeholder="Contoh: Bontang, Kalimantan Timur"
                             className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
                           />
                         </div>
@@ -402,7 +402,7 @@ export default function KontakPage() {
                             Alamat
                           </p>
                           <p className="text-sm text-slate-500">
-                            Balikpapan, Kalimantan Timur, Indonesia
+                            Jl. Mojosari - Pacet No.Km. 4, Mojojejer, Pesanggrahan, Kec. Kutorejo, Kabupaten Mojokerto, Jawa Timur 61383
                           </p>
                         </div>
                       </div>
