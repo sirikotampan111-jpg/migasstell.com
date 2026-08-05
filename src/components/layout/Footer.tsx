@@ -106,7 +106,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2">
                 <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                Jl. Mojosari - Pacet No.Km. 4, Mojojejer, Pesanggrahan, Kec. Kutorejo, Kabupaten Mojokerto, Jawa Timur 61383
+                Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-amber-500" />

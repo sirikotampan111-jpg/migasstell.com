@@ -230,7 +230,7 @@ export default function LayananPage() {
 
       <main className="flex-1">
         {/* ========================= PAGE HEADER ========================= */}
-        <section className="bg-slate-900 pt-24 pb-14 md:pb-18">
+        <section className="bg-slate-900 pt-28 pb-14 md:pb-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Breadcrumb */}
             <FadeIn>

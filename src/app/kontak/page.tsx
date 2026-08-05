@@ -170,7 +170,7 @@ export default function KontakPage() {
 
       <main className="flex-1">
         {/* ========================= PAGE HEADER ========================= */}
-        <section className="bg-slate-900 pt-24 pb-14 md:pb-18">
+        <section className="bg-slate-900 pt-28 pb-14 md:pb-18">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Breadcrumb */}
             <FadeIn>
@@ -402,7 +402,7 @@ export default function KontakPage() {
                             Alamat
                           </p>
                           <p className="text-sm text-slate-500">
-                            Jl. Mojosari - Pacet No.Km. 4, Mojojejer, Pesanggrahan, Kec. Kutorejo, Kabupaten Mojokerto, Jawa Timur 61383
+                            Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia
                           </p>
                         </div>
                       </div>
