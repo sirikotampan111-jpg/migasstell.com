@@ -1,0 +1,783 @@
+     1→"use client";
+     2→
+     3→import { useState, useEffect } from "react";
+     4→import Link from "next/link";
+     5→import {
+     6→  CheckCircle2,
+     7→  ChevronRight,
+     8→  Phone,
+     9→  Mail,
+    10→  MapPin,
+    11→  Clock,
+    12→} from "lucide-react";
+    13→import { Badge } from "@/components/ui/badge";
+    14→import { Button } from "@/components/ui/button";
+    15→import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+    16→import {
+    17→  Accordion,
+    18→  AccordionItem,
+    19→  AccordionTrigger,
+    20→  AccordionContent,
+    21→} from "@/components/ui/accordion";
+    22→import { Input } from "@/components/ui/input";
+    23→import { Textarea } from "@/components/ui/textarea";
+    24→import { Separator } from "@/components/ui/separator";
+    25→import Navbar from "@/components/layout/Navbar";
+    26→import Footer from "@/components/layout/Footer";
+    27→import BackToTop from "@/components/layout/BackToTop";
+    28→import FadeIn from "@/components/layout/FadeIn";
+    29→import SectionHeading from "@/components/layout/SectionHeading";
+    30→
+    31→/* ------------------------------------------------------------------ */
+    32→/*  Data                                                               */
+    33→/* ------------------------------------------------------------------ */
+    34→
+    35→const regions = [
+    36→  {
+    37→    id: "kalimantan",
+    38→    name: "Kalimantan",
+    39→    primary: true,
+    40→    cities: "Balikpapan, Samarinda, Bontang, Tarakan, Kutai, Penajam",
+    41→    cx: 250,
+    42→    cy: 220,
+    43→    path: "M180,160 C190,140 220,130 260,140 C300,150 320,170 330,200 C340,230 330,260 310,280 C290,300 260,310 230,300 C200,290 180,260 170,230 C160,200 170,180 180,160Z",
+    44→  },
+    45→  {
+    46→    id: "papua",
+    47→    name: "Papua",
+    48→    primary: true,
+    49→    cities: "Sorong, Fakfak, Teluk Bintuni",
+    50→    cx: 480,
+    51→    cy: 210,
+    52→    path: "M440,140 C460,120 500,115 530,130 C555,145 570,175 565,210 C560,245 540,270 510,285 C480,300 450,295 430,275 C410,255 400,220 405,190 C410,160 425,150 440,140Z",
+    53→  },
+    54→  {
+    55→    id: "sulawesi",
+    56→    name: "Sulawesi",
+    57→    primary: true,
+    58→    cities: "Makassar, Morowali, Luwuk, Donggala",
+    59→    cx: 355,
+    60→    cy: 230,
+    61→    path: "M330,150 C345,140 360,145 365,165 C370,185 380,195 375,215 C370,235 360,250 345,260 C330,270 320,265 315,250 C310,235 305,220 310,200 C315,180 320,160 330,150Z",
+    62→  },
+    63→  {
+    64→    id: "timor-leste",
+    65→    name: "Timor-Leste",
+    66→    primary: true,
+    67→    cities: "Dili",
+    68→    cx: 510,
+    69→    cy: 340,
+    70→    path: "M490,330 C495,325 510,322 520,328 C530,334 535,345 530,355 C525,365 515,370 505,368 C495,366 488,358 487,348 C486,340 487,334 490,330Z",
+    71→  },
+    72→  {
+    73→    id: "sumatera",
+    74→    name: "Sumatera",
+    75→    primary: false,
+    76→    cities: "Pekanbaru, Dumai, Batam, Palembang",
+    77→    cx: 100,
+    78→    cy: 220,
+    79→    path: "M50,100 C65,90 95,85 120,95 C145,105 165,130 175,170 C185,210 185,250 175,290 C165,330 145,355 120,365 C95,375 65,365 50,340 C35,315 30,270 35,230 C40,190 40,150 45,120 C47,110 48,105 50,100Z",
+    80→  },
+    81→  {
+    82→    id: "jawa",
+    83→    name: "Jawa",
+    84→    primary: false,
+    85→    cities: "Surabaya, Cilacap, Merak",
+    86→    cx: 200,
+    87→    cy: 335,
+    88→    path: "M120,320 C140,310 180,308 220,312 C260,316 290,325 310,338 C325,348 330,360 320,370 C310,380 280,385 250,385 C220,385 180,383 150,375 C120,367 105,355 110,340 C112,330 115,324 120,320Z",
+    89→  },
+    90→  {
+    91→    id: "nusa-tenggara",
+    92→    name: "Nusa Tenggara",
+    93→    primary: false,
+    94→    cities: "Kupang",
+    95→    cx: 400,
+    96→    cy: 345,
+    97→    path: "M340,330 C355,322 385,318 415,322 C445,326 465,335 470,348 C475,361 460,372 435,375 C410,378 380,376 358,368 C336,360 330,348 332,338 C333,334 336,332 340,330Z",
+    98→  },
+    99→  {
+   100→    id: "maluku",
+   101→    name: "Maluku",
+   102→    primary: false,
+   103→    cities: "Ambon, Tual",
+   104→    cx: 470,
+   105→    cy: 270,
+   106→    path: "M440,255 C452,248 468,246 480,252 C492,258 498,270 494,282 C490,294 478,300 466,298 C454,296 444,288 440,276 C438,268 438,260 440,255Z",
+   107→  },
+   108→];
+   109→
+   110→const faqItems = [
+   111→  {
+   112→    question: "Apa saja jenis tangki yang bisa difabrikasi oleh Migas Stell?",
+   113→    answer:
+   114→      "Migas Stell memfabrikasi berbagai jenis tangki penyimpanan untuk industri migas, termasuk oil storage tank, fuel tank, water tank, tangki penyimpanan bahan kimia, pressure vessel, dan separator. Kapasitas tangki yang kami tangani mulai dari ratusan liter hingga 50.000 KL, sesuai standar API 650, API 620, dan ASME Section VIII.",
+   115→  },
+   116→  {
+   117→    question: "Apakah Migas Stell melayani proyek di luar Kalimantan?",
+   118→    answer:
+   119→      "Ya, kami melayani proyek di seluruh Indonesia dan Timor-Leste. Wilayah utama kami meliputi Kalimantan (Balikpapan, Samarinda, Bontang, Tarakan), Papua (Sorong, Fakfak, Teluk Bintuni), Sulawesi (Makassar, Morowali, Luwuk, Donggala), dan Timor-Leste (Dili). Kami juga melayani proyek di Sumatera, Jawa, Nusa Tenggara, dan Maluku dengan dukungan logistik yang terkoordinasi.",
+   120→  },
+   121→  {
+   122→    question: "Standar apa yang digunakan dalam fabrikasi tangki?",
+   123→    answer:
+   124→      "Seluruh produk fabrikasi kami mengacu pada standar internasional dan nasional yang berlaku, antara lain API 650 (Welded Tanks for Oil Storage), API 620 (Design and Construction of Large Welded Low-Pressure Storage Tanks), ASME Section VIII (Pressure Vessels), ASME B31.3 (Process Piping), serta standar AWS untuk proses pengelasan. Kami juga mematuhi regulasi HSE dan persyaratan klien.",
+   125→  },
+   126→  {
+   127→    question: "Berapa lama proses fabrikasi tangki penyimpanan?",
+   128→    answer:
+   129→      "Durasi fabrikasi bergantung pada ukuran, kompleksitas, dan spesifikasi tangki. Tangki penyimpanan standar umumnya memerlukan waktu 2-4 bulan dari desain hingga selesai fabrikasi di workshop. Untuk proyek berskala besar atau spesifikasi khusus, waktu pengerjaan bisa lebih panjang. Kami memberikan estimasi jadwal detail pada tahap penawaran proyek.",
+   130→  },
+   131→  {
+   132→    question: "Apakah Migas Stell menyediakan layanan erection di lapangan?",
+   133→    answer:
+   134→      "Ya, kami menyediakan layanan erection dan instalasi tangki di lokasi proyek secara lengkap. Tim erection kami berpengalaman dalam pengelasan on-site, NDT testing, hydrotesting, pneumatic testing, dan commissioning. Kami dilengkapi dengan peralatan berat dan metode erection yang sesuai untuk memastikan instalasi yang aman dan berkualitas.",
+   135→  },
+   136→  {
+   137→    question: "Bagaimana cara mendapatkan penawaran proyek?",
+   138→    answer:
+   139→      "Anda dapat menghubungi tim kami melalui formulir kontak di halaman ini, mengirim email ke info@migasstell.com, atau menelepon langsung di +62 800 000 000. Sertakan informasi tentang jenis tangki, kapasitas, material, lokasi proyek, dan timeline yang diharapkan. Tim kami akan merespons dalam 1-2 hari kerja dengan penawaran teknis dan komersial yang detail.",
+   140→  },
+   141→];
+   142→
+   143→/* ------------------------------------------------------------------ */
+   144→/*  Page                                                               */
+   145→/* ------------------------------------------------------------------ */
+   146→
+   147→export default function KontakPage() {
+   148→  const [submitted, setSubmitted] = useState(false);
+   149→  const [activeRegion, setActiveRegion] = useState<string | null>(null);
+   150→
+   151→  const handleRegionClick = (id: string) => {
+   152→    setActiveRegion((prev) => (prev === id ? null : id));
+   153→  };
+   154→
+   155→  const handleSubmit = (e: React.FormEvent) => {
+   156→    e.preventDefault();
+   157→    setSubmitted(true);
+   158→  };
+   159→
+   160→  useEffect(() => {
+   161→    if (submitted) {
+   162→      const timer = setTimeout(() => setSubmitted(false), 4000);
+   163→      return () => clearTimeout(timer);
+   164→    }
+   165→  }, [submitted]);
+   166→
+   167→  return (
+   168→    <div className="min-h-screen flex flex-col">
+   169→      <Navbar />
+   170→
+   171→      <main className="flex-1">
+   172→        {/* ========================= PAGE HEADER ========================= */}
+   173→        <section className="bg-slate-900 pt-24 pb-14 md:pb-18">
+   174→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   175→            {/* Breadcrumb */}
+   176→            <FadeIn>
+   177→              <nav aria-label="Breadcrumb" className="mb-6">
+   178→                <ol className="flex items-center gap-2 text-sm">
+   179→                  <li>
+   180→                    <Link
+   181→                      href="/"
+   182→                      className="text-slate-400 hover:text-amber-400 transition-colors"
+   183→                    >
+   184→                      Beranda
+   185→                    </Link>
+   186→                  </li>
+   187→                  <li>
+   188→                    <ChevronRight className="w-3.5 h-3.5 text-slate-600" />
+   189→                  </li>
+   190→                  <li>
+   191→                    <span className="text-amber-400 font-medium">Kontak</span>
+   192→                  </li>
+   193→                </ol>
+   194→              </nav>
+   195→            </FadeIn>
+   196→
+   197→            <FadeIn delay={0.1}>
+   198→              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white leading-tight tracking-tight max-w-4xl">
+   199→                Hubungi Tim{" "}
+   200→                <span className="text-amber-400">Migas Stell</span>
+   201→              </h1>
+   202→            </FadeIn>
+   203→
+   204→            <FadeIn delay={0.2}>
+   205→              <p className="mt-4 text-base sm:text-lg text-slate-400 max-w-3xl leading-relaxed">
+   206→                Konsultasikan kebutuhan fabrikasi tangki penyimpanan, pressure
+   207→                vessel, dan piping untuk proyek industri migas Anda. Tim kami
+   208→                siap membantu dari perencanaan hingga commissioning.
+   209→              </p>
+   210→            </FadeIn>
+   211→          </div>
+   212→        </section>
+   213→
+   214→        {/* ========================= CTA BANNER ========================== */}
+   215→        <section className="relative overflow-hidden bg-gradient-to-br from-amber-600 via-amber-700 to-amber-800">
+   216→          <div
+   217→            className="absolute inset-0 opacity-10"
+   218→            aria-hidden="true"
+   219→          >
+   220→            <div className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white" />
+   221→            <div className="absolute -bottom-16 -left-16 w-64 h-64 rounded-full bg-white" />
+   222→            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-white opacity-5" />
+   223→          </div>
+   224→
+   225→          <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18">
+   226→            <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+   227→              <FadeIn>
+   228→                <div className="max-w-2xl">
+   229→                  <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight">
+   230→                    Butuh Pembuatan Tangki Migas untuk Proyek Anda?
+   231→                  </h2>
+   232→                  <p className="mt-3 text-base text-amber-100 leading-relaxed">
+   233→                    Kami melayani proyek fabrikasi tangki di Kalimantan, Papua,
+   234→                    Sulawesi, hingga Timor-Leste. Dapatkan penawaran teknis dan
+   235→                    komersial yang kompetitif untuk kebutuhan proyek Anda.
+   236→                  </p>
+   237→                </div>
+   238→              </FadeIn>
+   239→              <FadeIn delay={0.15}>
+   240→                <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+   241→                  <a href="#form-section">
+   242→                    <Button
+   243→                      size="lg"
+   244→                      className="bg-white text-amber-800 hover:bg-amber-50 font-semibold text-sm px-6 shadow-lg w-full sm:w-auto"
+   245→                    >
+   246→                      Minta Penawaran
+   247→                      <ChevronRight className="w-4 h-4 ml-1.5" />
+   248→                    </Button>
+   249→                  </a>
+   250→                  <a href="tel:+62800000000">
+   251→                    <Button
+   252→                      size="lg"
+   253→                      variant="outline"
+   254→                      className="border-2 border-white/40 text-white hover:bg-white/15 font-semibold text-sm px-6 w-full sm:w-auto"
+   255→                    >
+   256→                      <Phone className="w-4 h-4 mr-1.5" />
+   257→                      Hubungi Langsung
+   258→                    </Button>
+   259→                  </a>
+   260→                </div>
+   261→              </FadeIn>
+   262→            </div>
+   263→          </div>
+   264→        </section>
+   265→
+   266→        {/* ================ CONTACT FORM + INFO SIDEBAR ================ */}
+   267→        <section id="form-section" className="py-20 md:py-28 bg-slate-50">
+   268→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   269→            <SectionHeading
+   270→              badge="Formulir Kontak"
+   271→              title="Kirim Permintaan Konsultasi"
+   272→              description="Isi formulir di bawah ini dan tim kami akan merespons dalam 1-2 hari kerja dengan penawaran yang sesuai kebutuhan proyek Anda."
+   273→            />
+   274→
+   275→            <div className="grid lg:grid-cols-5 gap-8">
+   276→              {/* ---------- Contact Form (3 cols) ---------- */}
+   277→              <FadeIn className="lg:col-span-3">
+   278→                <Card className="bg-slate-800 border-slate-700">
+   279→                  <CardContent className="p-6 md:p-8">
+   280→                    {submitted ? (
+   281→                      <div className="flex flex-col items-center justify-center py-16 text-center">
+   282→                        <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-5">
+   283→                          <CheckCircle2 className="w-9 h-9 text-green-400" />
+   284→                        </div>
+   285→                        <h3 className="text-xl font-bold text-white mb-2">
+   286→                          Terima Kasih!
+   287→                        </h3>
+   288→                        <p className="text-slate-400 text-sm max-w-md leading-relaxed">
+   289→                          Permintaan konsultasi Anda telah kami terima. Tim kami
+   290→                          akan menghubungi Anda dalam 1-2 hari kerja untuk
+   291→                          mendiskusikan kebutuhan proyek Anda lebih lanjut.
+   292→                        </p>
+   293→                      </div>
+   294→                    ) : (
+   295→                      <form onSubmit={handleSubmit} className="space-y-5">
+   296→                        {/* Row 1: Nama + Perusahaan */}
+   297→                        <div className="grid sm:grid-cols-2 gap-4">
+   298→                          <div>
+   299→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   300→                              Nama Lengkap <span className="text-amber-500">*</span>
+   301→                            </label>
+   302→                            <Input
+   303→                              required
+   304→                              placeholder="Masukkan nama lengkap"
+   305→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   306→                            />
+   307→                          </div>
+   308→                          <div>
+   309→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   310→                              Perusahaan <span className="text-amber-500">*</span>
+   311→                            </label>
+   312→                            <Input
+   313→                              required
+   314→                              placeholder="Nama perusahaan"
+   315→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   316→                            />
+   317→                          </div>
+   318→                        </div>
+   319→
+   320→                        {/* Row 2: Email + Telepon */}
+   321→                        <div className="grid sm:grid-cols-2 gap-4">
+   322→                          <div>
+   323→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   324→                              Email <span className="text-amber-500">*</span>
+   325→                            </label>
+   326→                            <Input
+   327→                              type="email"
+   328→                              required
+   329→                              placeholder="email@perusahaan.com"
+   330→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   331→                            />
+   332→                          </div>
+   333→                          <div>
+   334→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   335→                              No. Telepon
+   336→                            </label>
+   337→                            <Input
+   338→                              type="tel"
+   339→                              placeholder="+62 xxx xxxx xxxx"
+   340→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   341→                            />
+   342→                          </div>
+   343→                        </div>
+   344→
+   345→                        {/* Lokasi Proyek */}
+   346→                        <div>
+   347→                          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   348→                            Lokasi Proyek
+   349→                          </label>
+   350→                          <Input
+   351→                            placeholder="Contoh: Bontang, Kalimantan Timur"
+   352→                            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   353→                          />
+   354→                        </div>
+   355→
+   356→                        {/* Detail Kebutuhan */}
+   357→                        <div>
+   358→                          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   359→                            Detail Kebutuhan Proyek{" "}
+   360→                            <span className="text-amber-500">*</span>
+   361→                          </label>
+   362→                          <Textarea
+   363→                            required
+   364→                            rows={5}
+   365→                            placeholder="Jelaskan kebutuhan proyek Anda: jenis tangki, kapasitas, material, timeline, dan informasi relevan lainnya..."
+   366→                            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20 resize-none"
+   367→                          />
+   368→                        </div>
+   369→
+   370→                        {/* Submit */}
+   371→                        <Button
+   372→                          type="submit"
+   373→                          size="lg"
+   374→                          className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-base"
+   375→                        >
+   376→                          Kirim Permintaan Konsultasi
+   377→                          <ChevronRight className="w-4 h-4 ml-2" />
+   378→                        </Button>
+   379→                      </form>
+   380→                    )}
+   381→                  </CardContent>
+   382→                </Card>
+   383→              </FadeIn>
+   384→
+   385→              {/* ---------- Contact Info Sidebar (2 cols) ---------- */}
+   386→              <div className="lg:col-span-2 space-y-5">
+   387→                {/* Card 1: Informasi Kontak */}
+   388→                <FadeIn delay={0.1}>
+   389→                  <Card className="border-slate-200 bg-white">
+   390→                    <CardHeader className="pb-4">
+   391→                      <CardTitle className="text-lg font-semibold text-slate-900">
+   392→                        Informasi Kontak
+   393→                      </CardTitle>
+   394→                    </CardHeader>
+   395→                    <CardContent className="space-y-4">
+   396→                      <div className="flex items-start gap-3">
+   397→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   398→                          <MapPin className="w-4 h-4 text-amber-700" />
+   399→                        </div>
+   400→                        <div>
+   401→                          <p className="text-sm font-medium text-slate-900">
+   402→                            Alamat
+   403→                          </p>
+   404→                          <p className="text-sm text-slate-500">
+   405→                            Jl. Mojosari - Pacet No.Km. 4, Mojojejer, Pesanggrahan, Kec. Kutorejo, Kabupaten Mojokerto, Jawa Timur 61383
+   406→                          </p>
+   407→                        </div>
+   408→                      </div>
+   409→                      <Separator className="bg-slate-100" />
+   410→                      <div className="flex items-start gap-3">
+   411→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   412→                          <Phone className="w-4 h-4 text-amber-700" />
+   413→                        </div>
+   414→                        <div>
+   415→                          <p className="text-sm font-medium text-slate-900">
+   416→                            Telepon
+   417→                          </p>
+   418→                          <a
+   419→                            href="tel:+62800000000"
+   420→                            className="text-sm text-amber-700 hover:text-amber-800 transition-colors"
+   421→                          >
+   422→                            +62 800 000 000
+   423→                          </a>
+   424→                        </div>
+   425→                      </div>
+   426→                      <Separator className="bg-slate-100" />
+   427→                      <div className="flex items-start gap-3">
+   428→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   429→                          <Mail className="w-4 h-4 text-amber-700" />
+   430→                        </div>
+   431→                        <div>
+   432→                          <p className="text-sm font-medium text-slate-900">
+   433→                            Email
+   434→                          </p>
+   435→                          <a
+   436→                            href="mailto:info@migasstell.com"
+   437→                            className="text-sm text-amber-700 hover:text-amber-800 transition-colors"
+   438→                          >
+   439→                            info@migasstell.com
+   440→                          </a>
+   441→                        </div>
+   442→                      </div>
+   443→                      <Separator className="bg-slate-100" />
+   444→                      <div className="flex items-start gap-3">
+   445→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   446→                          <Clock className="w-4 h-4 text-amber-700" />
+   447→                        </div>
+   448→                        <div>
+   449→                          <p className="text-sm font-medium text-slate-900">
+   450→                            Jam Operasional
+   451→                          </p>
+   452→                          <p className="text-sm text-slate-500">
+   453→                            Senin – Jumat, 08:00 – 17:00 WITA
+   454→                          </p>
+   455→                        </div>
+   456→                      </div>
+   457→                    </CardContent>
+   458→                  </Card>
+   459→                </FadeIn>
+   460→
+   461→                {/* Card 2: Wilayah Utama */}
+   462→                <FadeIn delay={0.15}>
+   463→                  <Card className="border-slate-200 bg-white">
+   464→                    <CardHeader className="pb-4">
+   465→                      <CardTitle className="text-lg font-semibold text-slate-900">
+   466→                        Wilayah Utama
+   467→                      </CardTitle>
+   468→                    </CardHeader>
+   469→                    <CardContent>
+   470→                      <div className="flex flex-wrap gap-2">
+   471→                        {["Kalimantan", "Papua", "Sulawesi", "Timor-Leste", "Sumatera", "Jawa"].map(
+   472→                          (w) => (
+   473→                            <Badge
+   474→                              key={w}
+   475→                              variant="secondary"
+   476→                              className="text-xs font-medium bg-amber-100 text-amber-800 hover:bg-amber-100"
+   477→                            >
+   478→                              {w}
+   479→                            </Badge>
+   480→                          )
+   481→                        )}
+   482→                      </div>
+   483→                    </CardContent>
+   484→                  </Card>
+   485→                </FadeIn>
+   486→
+   487→                {/* Card 3: Konsultasi Gratis */}
+   488→                <FadeIn delay={0.2}>
+   489→                  <Card className="border-0 bg-gradient-to-br from-amber-600 via-amber-700 to-amber-800 text-white">
+   490→                    <CardContent className="p-6">
+   491→                      <div className="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center mb-4">
+   492→                        <Phone className="w-6 h-6 text-white" />
+   493→                      </div>
+   494→                      <h3 className="text-lg font-semibold mb-2">
+   495→                        Konsultasi Gratis
+   496→                      </h3>
+   497→                      <p className="text-sm text-amber-100 leading-relaxed mb-5">
+   498→                        Dapatkan konsultasi teknis gratis untuk kebutuhan fabrikasi
+   499→                        tangki proyek Anda. Tim engineering kami siap membantu
+   500→                        menganalisis spesifikasi dan memberikan rekomendasi terbaik.
+   501→                      </p>
+   502→                      <a href="tel:+62800000000">
+   503→                        <Button className="w-full bg-white text-amber-800 hover:bg-amber-50 font-semibold">
+   504→                          <Phone className="w-4 h-4 mr-2" />
+   505→                          +62 800 000 000
+   506→                        </Button>
+   507→                      </a>
+   508→                    </CardContent>
+   509→                  </Card>
+   510→                </FadeIn>
+   511→              </div>
+   512→            </div>
+   513→          </div>
+   514→        </section>
+   515→
+   516→        {/* ================ REGIONAL COVERAGE MAP ================ */}
+   517→        <section className="py-20 md:py-28 bg-white">
+   518→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   519→            <SectionHeading
+   520→              badge="Jangkauan Wilayah"
+   521→              title="Melayani Proyek di Seluruh Indonesia & Timor-Leste"
+   522→              description="Klik pada peta atau daftar wilayah untuk melihat detail area layanan kami di setiap region."
+   523→            />
+   524→
+   525→            <div className="grid lg:grid-cols-2 gap-8 items-start">
+   526→              {/* SVG Map */}
+   527→              <FadeIn>
+   528→                <Card className="border-slate-200 rounded-2xl overflow-hidden">
+   529→                  <CardContent className="p-4 md:p-6">
+   530→                    <svg
+   531→                      viewBox="0 0 600 400"
+   532→                      className="w-full h-auto"
+   533→                      role="img"
+   534→                      aria-label="Peta jangkauan wilayah layanan Migas Stell"
+   535→                    >
+   536→                      {/* Ocean background */}
+   537→                      <rect width="600" height="400" fill="#f8fafc" rx="12" />
+   538→
+   539→                      {/* Grid lines (subtle) */}
+   540→                      {[
+   541→                        100, 200, 300,
+   542→                      ].map((y) => (
+   543→                        <line
+   544→                          key={`h-${y}`}
+   545→                          x1="0"
+   546→                          y1={y}
+   547→                          x2="600"
+   548→                          y2={y}
+   549→                          stroke="#e2e8f0"
+   550→                          strokeWidth="0.5"
+   551→                          strokeDasharray="4 4"
+   552→                        />
+   553→                      ))}
+   554→                      {[150, 300, 450].map((x) => (
+   555→                        <line
+   556→                          key={`v-${x}`}
+   557→                          x1={x}
+   558→                          y1="0"
+   559→                          x2={x}
+   560→                          y2="400"
+   561→                          stroke="#e2e8f0"
+   562→                          strokeWidth="0.5"
+   563→                          strokeDasharray="4 4"
+   564→                        />
+   565→                      ))}
+   566→
+   567→                      {/* Island shapes */}
+   568→                      {regions.map((r) => {
+   569→                        const isActive = activeRegion === r.id;
+   570→                        const fill = isActive
+   571→                          ? "#d97706"
+   572→                          : r.primary
+   573→                          ? "#f59e0b"
+   574→                          : "#cbd5e1";
+   575→                        const stroke = isActive ? "#b45309" : r.primary ? "#d97706" : "#94a3b8";
+   576→                        return (
+   577→                          <g key={r.id}>
+   578→                            {/* Pulsing highlight for primary regions */}
+   579→                            {r.primary && (
+   580→                              <circle
+   581→                                cx={r.cx}
+   582→                                cy={r.cy}
+   583→                                r="20"
+   584→                                fill={isActive ? "#fbbf24" : "#f59e0b"}
+   585→                                opacity="0.15"
+   586→                              >
+   587→                                <animate
+   588→                                  attributeName="r"
+   589→                                  values="15;30;15"
+   590→                                  dur="3s"
+   591→                                  repeatCount="indefinite"
+   592→                                />
+   593→                                <animate
+   594→                                  attributeName="opacity"
+   595→                                  values="0.2;0.05;0.2"
+   596→                                  dur="3s"
+   597→                                  repeatCount="indefinite"
+   598→                                />
+   599→                              </circle>
+   600→                            )}
+   601→                            <path
+   602→                              d={r.path}
+   603→                              fill={fill}
+   604→                              stroke={stroke}
+   605→                              strokeWidth={isActive ? "2.5" : "1.5"}
+   606→                              className="cursor-pointer transition-all duration-300"
+   607→                              onClick={() => handleRegionClick(r.id)}
+   608→                              style={{
+   609→                                transformOrigin: `${r.cx}px ${r.cy}px`,
+   610→                              }}
+   611→                            />
+   612→                            {/* Region label */}
+   613→                            <text
+   614→                              x={r.cx}
+   615→                              y={r.cy}
+   616→                              textAnchor="middle"
+   617→                              dominantBaseline="central"
+   618→                              className="cursor-pointer select-none"
+   619→                              fill={isActive ? "#ffffff" : r.primary ? "#78350f" : "#475569"}
+   620→                              fontSize={r.id === "timor-leste" || r.id === "maluku" ? "8" : "10"}
+   621→                              fontWeight="600"
+   622→                              onClick={() => handleRegionClick(r.id)}
+   623→                            >
+   624→                              {r.name}
+   625→                            </text>
+   626→                          </g>
+   627→                        );
+   628→                      })}
+   629→
+   630→                      {/* Compass */}
+   631→                      <g transform="translate(555, 45)">
+   632→                        <circle r="18" fill="white" stroke="#e2e8f0" strokeWidth="1" />
+   633→                        <text
+   634→                          x="0"
+   635→                          y="-6"
+   636→                          textAnchor="middle"
+   637→                          fontSize="10"
+   638→                          fontWeight="700"
+   639→                          fill="#d97706"
+   640→                        >
+   641→                          N
+   642→                        </text>
+   643→                        <line
+   644→                          x1="0"
+   645→                          y1="-2"
+   646→                          x2="0"
+   647→                          y2="8"
+   648→                          stroke="#cbd5e1"
+   649→                          strokeWidth="1.5"
+   650→                        />
+   651→                      </g>
+   652→                    </svg>
+   653→
+   654→                    {/* Legend */}
+   655→                    <div className="flex items-center justify-center gap-6 mt-4 text-xs text-slate-500">
+   656→                      <div className="flex items-center gap-2">
+   657→                        <span className="w-3 h-3 rounded-sm bg-amber-500" />
+   658→                        Wilayah Utama
+   659→                      </div>
+   660→                      <div className="flex items-center gap-2">
+   661→                        <span className="w-3 h-3 rounded-sm bg-slate-300" />
+   662→                        Wilayah Lainnya
+   663→                      </div>
+   664→                    </div>
+   665→                  </CardContent>
+   666→                </Card>
+   667→              </FadeIn>
+   668→
+   669→              {/* Region List Cards */}
+   670→              <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1 custom-scrollbar">
+   671→                {regions.map((r, i) => {
+   672→                  const isActive = activeRegion === r.id;
+   673→                  return (
+   674→                    <FadeIn key={r.id} delay={i * 0.05}>
+   675→                      <button
+   676→                        type="button"
+   677→                        onClick={() => handleRegionClick(r.id)}
+   678→                        className={`w-full text-left rounded-xl border p-4 transition-all duration-200 ${
+   679→                          isActive
+   680→                            ? r.primary
+   681→                              ? "border-amber-400 bg-amber-50 shadow-md"
+   682→                              : "border-slate-400 bg-slate-50 shadow-md"
+   683→                            : "border-slate-200 bg-white hover:border-amber-300 hover:shadow-sm"
+   684→                        }`}
+   685→                      >
+   686→                        <div className="flex items-center justify-between gap-3">
+   687→                          <div className="flex items-center gap-3">
+   688→                            <div
+   689→                              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+   690→                                r.primary
+   691→                                  ? isActive
+   692→                                    ? "bg-amber-500"
+   693→                                    : "bg-amber-100"
+   694→                                  : isActive
+   695→                                  ? "bg-slate-400"
+   696→                                  : "bg-slate-100"
+   697→                              }`}
+   698→                            >
+   699→                              <MapPin
+   700→                                className={`w-4 h-4 ${
+   701→                                  r.primary
+   702→                                    ? isActive
+   703→                                      ? "text-white"
+   704→                                      : "text-amber-700"
+   705→                                    : isActive
+   706→                                    ? "text-white"
+   707→                                    : "text-slate-500"
+   708→                                }`}
+   709→                              />
+   710→                            </div>
+   711→                            <div>
+   712→                              <div className="flex items-center gap-2">
+   713→                                <span
+   714→                                  className={`text-sm font-semibold ${
+   715→                                    isActive
+   716→                                      ? "text-slate-900"
+   717→                                      : "text-slate-800"
+   718→                                  }`}
+   719→                                >
+   720→                                  {r.name}
+   721→                                </span>
+   722→                                {r.primary && (
+   723→                                  <Badge className="text-[10px] font-semibold bg-amber-100 text-amber-700 hover:bg-amber-100 px-1.5 py-0">
+   724→                                    Utama
+   725→                                  </Badge>
+   726→                                )}
+   727→                              </div>
+   728→                              <p className="text-xs text-slate-500 mt-0.5">
+   729→                                {r.cities}
+   730→                              </p>
+   731→                            </div>
+   732→                          </div>
+   733→                        </div>
+   734→                      </button>
+   735→                    </FadeIn>
+   736→                  );
+   737→                })}
+   738→              </div>
+   739→            </div>
+   740→          </div>
+   741→        </section>
+   742→
+   743→        {/* ========================= FAQ SECTION ========================== */}
+   744→        <section className="py-20 md:py-28 bg-slate-50">
+   745→          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   746→            <SectionHeading
+   747→              badge="FAQ"
+   748→              title="Pertanyaan yang Sering Diajukan"
+   749→              description="Temukan jawaban atas pertanyaan umum tentang layanan fabrikasi tangki migas kami."
+   750→            />
+   751→
+   752→            <FadeIn>
+   753→              <Accordion
+   754→                type="single"
+   755→                collapsible
+   756→                className="space-y-3"
+   757→              >
+   758→                {faqItems.map((item, i) => (
+   759→                  <AccordionItem
+   760→                    key={i}
+   761→                    value={`faq-${i}`}
+   762→                    className="bg-white rounded-xl border border-slate-200 px-6 shadow-sm data-[state=open]:shadow-md transition-shadow"
+   763→                  >
+   764→                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-slate-800 hover:text-amber-700 hover:no-underline py-5">
+   765→                      {item.question}
+   766→                    </AccordionTrigger>
+   767→                    <AccordionContent className="text-sm text-slate-600 leading-relaxed">
+   768→                      {item.answer}
+   769→                    </AccordionContent>
+   770→                  </AccordionItem>
+   771→                ))}
+   772→              </Accordion>
+   773→            </FadeIn>
+   774→          </div>
+   775→        </section>
+   776→      </main>
+   777→
+   778→      <Footer />
+   779→      <BackToTop />
+   780→    </div>
+   781→  );
+   782→}
+   783→

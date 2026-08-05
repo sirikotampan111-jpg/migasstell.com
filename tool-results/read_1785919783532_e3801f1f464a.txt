@@ -1,0 +1,583 @@
+   248→                    >
+   249→                      Minta Penawaran
+   250→                      <ChevronRight className="w-4 h-4 ml-1.5" />
+   251→                    </Button>
+   252→                  </a>
+   253→                  <a href="tel:+62800000000">
+   254→                    <Button
+   255→                      size="lg"
+   256→                      variant="outline"
+   257→                      className="border-2 border-white/40 text-white hover:bg-white/15 font-semibold text-sm px-6 w-full sm:w-auto"
+   258→                    >
+   259→                      <Phone className="w-4 h-4 mr-1.5" />
+   260→                      Hubungi Langsung
+   261→                    </Button>
+   262→                  </a>
+   263→                </div>
+   264→              </FadeIn>
+   265→            </div>
+   266→          </div>
+   267→        </section>
+   268→
+   269→        {/* ================ CONTACT FORM + INFO SIDEBAR ================ */}
+   270→        <section id="form-section" className="py-20 md:py-28 bg-slate-50">
+   271→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   272→            <SectionHeading
+   273→              badge="Formulir Kontak"
+   274→              title="Kirim Permintaan Konsultasi"
+   275→              description="Isi formulir di bawah ini dan tim kami akan merespons dalam 1-2 hari kerja dengan penawaran yang sesuai kebutuhan proyek Anda."
+   276→            />
+   277→
+   278→            <div className="grid lg:grid-cols-5 gap-8">
+   279→              {/* ---------- Contact Form (3 cols) ---------- */}
+   280→              <FadeIn className="lg:col-span-3">
+   281→                <Card className="bg-slate-800 border-slate-700">
+   282→                  <CardContent className="p-6 md:p-8">
+   283→                    {submitted ? (
+   284→                      <div className="flex flex-col items-center justify-center py-16 text-center">
+   285→                        <div className="w-16 h-16 rounded-full bg-green-500/20 flex items-center justify-center mb-5">
+   286→                          <CheckCircle2 className="w-9 h-9 text-green-400" />
+   287→                        </div>
+   288→                        <h3 className="text-xl font-bold text-white mb-2">
+   289→                          Terima Kasih!
+   290→                        </h3>
+   291→                        <p className="text-slate-400 text-sm max-w-md leading-relaxed">
+   292→                          Permintaan konsultasi Anda telah kami terima. Tim kami
+   293→                          akan menghubungi Anda dalam 1-2 hari kerja untuk
+   294→                          mendiskusikan kebutuhan proyek Anda lebih lanjut.
+   295→                        </p>
+   296→                      </div>
+   297→                    ) : (
+   298→                      <form onSubmit={handleSubmit} className="space-y-5">
+   299→                        {/* Row 1: Nama + Perusahaan */}
+   300→                        <div className="grid sm:grid-cols-2 gap-4">
+   301→                          <div>
+   302→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   303→                              Nama Lengkap <span className="text-amber-500">*</span>
+   304→                            </label>
+   305→                            <Input
+   306→                              required
+   307→                              placeholder="Masukkan nama lengkap"
+   308→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   309→                            />
+   310→                          </div>
+   311→                          <div>
+   312→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   313→                              Perusahaan <span className="text-amber-500">*</span>
+   314→                            </label>
+   315→                            <Input
+   316→                              required
+   317→                              placeholder="Nama perusahaan"
+   318→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   319→                            />
+   320→                          </div>
+   321→                        </div>
+   322→
+   323→                        {/* Row 2: Email + Telepon */}
+   324→                        <div className="grid sm:grid-cols-2 gap-4">
+   325→                          <div>
+   326→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   327→                              Email <span className="text-amber-500">*</span>
+   328→                            </label>
+   329→                            <Input
+   330→                              type="email"
+   331→                              required
+   332→                              placeholder="email@perusahaan.com"
+   333→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   334→                            />
+   335→                          </div>
+   336→                          <div>
+   337→                            <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   338→                              No. Telepon
+   339→                            </label>
+   340→                            <Input
+   341→                              type="tel"
+   342→                              placeholder="+62 xxx xxxx xxxx"
+   343→                              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   344→                            />
+   345→                          </div>
+   346→                        </div>
+   347→
+   348→                        {/* Lokasi Proyek */}
+   349→                        <div>
+   350→                          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   351→                            Lokasi Proyek
+   352→                          </label>
+   353→                          <Input
+   354→                            placeholder="Contoh: Bontang, Kalimantan Timur"
+   355→                            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20"
+   356→                          />
+   357→                        </div>
+   358→
+   359→                        {/* Detail Kebutuhan */}
+   360→                        <div>
+   361→                          <label className="block text-sm font-medium text-slate-300 mb-1.5">
+   362→                            Detail Kebutuhan Proyek{" "}
+   363→                            <span className="text-amber-500">*</span>
+   364→                          </label>
+   365→                          <Textarea
+   366→                            required
+   367→                            rows={5}
+   368→                            placeholder="Jelaskan kebutuhan proyek Anda: jenis tangki, kapasitas, material, timeline, dan informasi relevan lainnya..."
+   369→                            className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500 focus:border-amber-500 focus:ring-amber-500/20 resize-none"
+   370→                          />
+   371→                        </div>
+   372→
+   373→                        {/* Submit */}
+   374→                        <Button
+   375→                          type="submit"
+   376→                          size="lg"
+   377→                          className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold text-base"
+   378→                        >
+   379→                          Kirim Permintaan Konsultasi
+   380→                          <ChevronRight className="w-4 h-4 ml-2" />
+   381→                        </Button>
+   382→                      </form>
+   383→                    )}
+   384→                  </CardContent>
+   385→                </Card>
+   386→              </FadeIn>
+   387→
+   388→              {/* ---------- Contact Info Sidebar (2 cols) ---------- */}
+   389→              <div className="lg:col-span-2 space-y-5">
+   390→                {/* Card 1: Informasi Kontak */}
+   391→                <FadeIn delay={0.1}>
+   392→                  <Card className="border-slate-200 bg-white">
+   393→                    <CardHeader className="pb-4">
+   394→                      <CardTitle className="text-lg font-semibold text-slate-900">
+   395→                        Informasi Kontak
+   396→                      </CardTitle>
+   397→                    </CardHeader>
+   398→                    <CardContent className="space-y-4">
+   399→                      <div className="flex items-start gap-3">
+   400→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   401→                          <Building2 className="w-4 h-4 text-amber-700" />
+   402→                        </div>
+   403→                        <div>
+   404→                          <p className="text-sm font-medium text-slate-900">
+   405→                            Perusahaan
+   406→                          </p>
+   407→                          <p className="text-sm text-slate-500">
+   408→                            PT AWECO INDOSTEEL PERKASA
+   409→                          </p>
+   410→                        </div>
+   411→                      </div>
+   412→                      <Separator className="bg-slate-100" />
+   413→                      <div className="flex items-start gap-3">
+   414→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   415→                          <User className="w-4 h-4 text-amber-700" />
+   416→                        </div>
+   417→                        <div>
+   418→                          <p className="text-sm font-medium text-slate-900">
+   419→                            Sales Engineer
+   420→                          </p>
+   421→                          <p className="text-sm text-slate-500">
+   422→                            Agus Rochmad Mujiyanto
+   423→                          </p>
+   424→                        </div>
+   425→                      </div>
+   426→                      <Separator className="bg-slate-100" />
+   427→                      <div className="flex items-start gap-3">
+   428→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   429→                          <MapPin className="w-4 h-4 text-amber-700" />
+   430→                        </div>
+   431→                        <div>
+   432→                          <p className="text-sm font-medium text-slate-900">
+   433→                            Alamat
+   434→                          </p>
+   435→                          <p className="text-sm text-slate-500">
+   436→                            Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia
+   437→                          </p>
+   438→                        </div>
+   439→                      </div>
+   440→                      <Separator className="bg-slate-100" />
+   441→                      <div className="flex items-start gap-3">
+   442→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   443→                          <Phone className="w-4 h-4 text-amber-700" />
+   444→                        </div>
+   445→                        <div>
+   446→                          <p className="text-sm font-medium text-slate-900">
+   447→                            Telepon
+   448→                          </p>
+   449→                          <div className="text-sm space-y-0.5">
+   450→                            <div>
+   451→                              <a href="tel:+62343858458" className="text-amber-700 hover:text-amber-800 transition-colors">
+   452→                                +62 343 858 458
+   453→                              </a>
+   454→                              <span className="text-slate-300 mx-1.5">|</span>
+   455→                              <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer" className="text-amber-700 hover:text-amber-800 transition-colors">
+   456→                                08123 140 1985 (WhatsApp)
+   457→                              </a>
+   458→                            </div>
+   459→                          </div>
+   460→                        </div>
+   461→                      </div>
+   462→                      <Separator className="bg-slate-100" />
+   463→                      <div className="flex items-start gap-3">
+   464→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   465→                          <Mail className="w-4 h-4 text-amber-700" />
+   466→                        </div>
+   467→                        <div>
+   468→                          <p className="text-sm font-medium text-slate-900">
+   469→                            Email
+   470→                          </p>
+   471→                          <a href="mailto:sales01@aweco.co.id" className="text-sm text-amber-700 hover:text-amber-800 transition-colors">
+   472→                            sales01@aweco.co.id
+   473→                          </a>
+   474→                        </div>
+   475→                      </div>
+   476→                      <Separator className="bg-slate-100" />
+   477→                      <div className="flex items-start gap-3">
+   478→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   479→                          <Globe className="w-4 h-4 text-amber-700" />
+   480→                        </div>
+   481→                        <div>
+   482→                          <p className="text-sm font-medium text-slate-900">
+   483→                            Website
+   484→                          </p>
+   485→                          <a href="https://www.aweco.co.id" target="_blank" rel="noopener noreferrer" className="text-sm text-amber-700 hover:text-amber-800 transition-colors">
+   486→                            www.aweco.co.id
+   487→                          </a>
+   488→                        </div>
+   489→                      </div>
+   490→                      <Separator className="bg-slate-100" />
+   491→                      <div className="flex items-start gap-3">
+   492→                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+   493→                          <Clock className="w-4 h-4 text-amber-700" />
+   494→                        </div>
+   495→                        <div>
+   496→                          <p className="text-sm font-medium text-slate-900">
+   497→                            Jam Operasional
+   498→                          </p>
+   499→                          <p className="text-sm text-slate-500">
+   500→                            Senin – Jumat, 08:00 – 17:00 WIB
+   501→                          </p>
+   502→                        </div>
+   503→                      </div>
+   504→                    </CardContent>
+   505→                  </Card>
+   506→                </FadeIn>
+   507→
+   508→                {/* Card 2: Wilayah Utama */}
+   509→                <FadeIn delay={0.15}>
+   510→                  <Card className="border-slate-200 bg-white">
+   511→                    <CardHeader className="pb-4">
+   512→                      <CardTitle className="text-lg font-semibold text-slate-900">
+   513→                        Wilayah Utama
+   514→                      </CardTitle>
+   515→                    </CardHeader>
+   516→                    <CardContent>
+   517→                      <div className="flex flex-wrap gap-2">
+   518→                        {["Kalimantan", "Papua", "Sulawesi", "Timor-Leste", "Sumatera", "Jawa"].map(
+   519→                          (w) => (
+   520→                            <Badge
+   521→                              key={w}
+   522→                              variant="secondary"
+   523→                              className="text-xs font-medium bg-amber-100 text-amber-800 hover:bg-amber-100"
+   524→                            >
+   525→                              {w}
+   526→                            </Badge>
+   527→                          )
+   528→                        )}
+   529→                      </div>
+   530→                    </CardContent>
+   531→                  </Card>
+   532→                </FadeIn>
+   533→
+   534→                {/* Card 3: Konsultasi Gratis */}
+   535→                <FadeIn delay={0.2}>
+   536→                  <Card className="border-0 bg-gradient-to-br from-amber-600 via-amber-700 to-amber-800 text-white">
+   537→                    <CardContent className="p-6">
+   538→                      <div className="w-12 h-12 rounded-lg bg-white/20 flex items-center justify-center mb-4">
+   539→                        <Phone className="w-6 h-6 text-white" />
+   540→                      </div>
+   541→                      <h3 className="text-lg font-semibold mb-2">
+   542→                        Konsultasi Gratis
+   543→                      </h3>
+   544→                      <p className="text-sm text-amber-100 leading-relaxed mb-5">
+   545→                        Dapatkan konsultasi teknis gratis untuk kebutuhan fabrikasi
+   546→                        tangki proyek Anda. Tim engineering kami siap membantu
+   547→                        menganalisis spesifikasi dan memberikan rekomendasi terbaik.
+   548→                      </p>
+   549→                      <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer">
+   550→                        <Button className="w-full bg-white text-amber-800 hover:bg-amber-50 font-semibold">
+   551→                          <Phone className="w-4 h-4 mr-2" />
+   552→                          WhatsApp: 08123 140 1985
+   553→                        </Button>
+   554→                      </a>
+   555→                    </CardContent>
+   556→                  </Card>
+   557→                </FadeIn>
+   558→              </div>
+   559→            </div>
+   560→          </div>
+   561→        </section>
+   562→
+   563→        {/* ================ REGIONAL COVERAGE MAP ================ */}
+   564→        <section className="py-20 md:py-28 bg-white">
+   565→          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+   566→            <SectionHeading
+   567→              badge="Jangkauan Wilayah"
+   568→              title="Melayani Proyek di Seluruh Indonesia & Timor-Leste"
+   569→              description="Klik pada peta atau daftar wilayah untuk melihat detail area layanan kami di setiap region."
+   570→            />
+   571→
+   572→            <div className="grid lg:grid-cols-2 gap-8 items-start">
+   573→              {/* SVG Map */}
+   574→              <FadeIn>
+   575→                <Card className="border-slate-200 rounded-2xl overflow-hidden">
+   576→                  <CardContent className="p-4 md:p-6">
+   577→                    <svg
+   578→                      viewBox="0 0 600 400"
+   579→                      className="w-full h-auto"
+   580→                      role="img"
+   581→                      aria-label="Peta jangkauan wilayah layanan Migas Stell"
+   582→                    >
+   583→                      {/* Ocean background */}
+   584→                      <rect width="600" height="400" fill="#f8fafc" rx="12" />
+   585→
+   586→                      {/* Grid lines (subtle) */}
+   587→                      {[
+   588→                        100, 200, 300,
+   589→                      ].map((y) => (
+   590→                        <line
+   591→                          key={`h-${y}`}
+   592→                          x1="0"
+   593→                          y1={y}
+   594→                          x2="600"
+   595→                          y2={y}
+   596→                          stroke="#e2e8f0"
+   597→                          strokeWidth="0.5"
+   598→                          strokeDasharray="4 4"
+   599→                        />
+   600→                      ))}
+   601→                      {[150, 300, 450].map((x) => (
+   602→                        <line
+   603→                          key={`v-${x}`}
+   604→                          x1={x}
+   605→                          y1="0"
+   606→                          x2={x}
+   607→                          y2="400"
+   608→                          stroke="#e2e8f0"
+   609→                          strokeWidth="0.5"
+   610→                          strokeDasharray="4 4"
+   611→                        />
+   612→                      ))}
+   613→
+   614→                      {/* Island shapes */}
+   615→                      {regions.map((r) => {
+   616→                        const isActive = activeRegion === r.id;
+   617→                        const fill = isActive
+   618→                          ? "#d97706"
+   619→                          : r.primary
+   620→                          ? "#f59e0b"
+   621→                          : "#cbd5e1";
+   622→                        const stroke = isActive ? "#b45309" : r.primary ? "#d97706" : "#94a3b8";
+   623→                        return (
+   624→                          <g key={r.id}>
+   625→                            {/* Pulsing highlight for primary regions */}
+   626→                            {r.primary && (
+   627→                              <circle
+   628→                                cx={r.cx}
+   629→                                cy={r.cy}
+   630→                                r="20"
+   631→                                fill={isActive ? "#fbbf24" : "#f59e0b"}
+   632→                                opacity="0.15"
+   633→                              >
+   634→                                <animate
+   635→                                  attributeName="r"
+   636→                                  values="15;30;15"
+   637→                                  dur="3s"
+   638→                                  repeatCount="indefinite"
+   639→                                />
+   640→                                <animate
+   641→                                  attributeName="opacity"
+   642→                                  values="0.2;0.05;0.2"
+   643→                                  dur="3s"
+   644→                                  repeatCount="indefinite"
+   645→                                />
+   646→                              </circle>
+   647→                            )}
+   648→                            <path
+   649→                              d={r.path}
+   650→                              fill={fill}
+   651→                              stroke={stroke}
+   652→                              strokeWidth={isActive ? "2.5" : "1.5"}
+   653→                              className="cursor-pointer transition-all duration-300"
+   654→                              onClick={() => handleRegionClick(r.id)}
+   655→                              style={{
+   656→                                transformOrigin: `${r.cx}px ${r.cy}px`,
+   657→                              }}
+   658→                            />
+   659→                            {/* Region label */}
+   660→                            <text
+   661→                              x={r.cx}
+   662→                              y={r.cy}
+   663→                              textAnchor="middle"
+   664→                              dominantBaseline="central"
+   665→                              className="cursor-pointer select-none"
+   666→                              fill={isActive ? "#ffffff" : r.primary ? "#78350f" : "#475569"}
+   667→                              fontSize={r.id === "timor-leste" || r.id === "maluku" ? "8" : "10"}
+   668→                              fontWeight="600"
+   669→                              onClick={() => handleRegionClick(r.id)}
+   670→                            >
+   671→                              {r.name}
+   672→                            </text>
+   673→                          </g>
+   674→                        );
+   675→                      })}
+   676→
+   677→                      {/* Compass */}
+   678→                      <g transform="translate(555, 45)">
+   679→                        <circle r="18" fill="white" stroke="#e2e8f0" strokeWidth="1" />
+   680→                        <text
+   681→                          x="0"
+   682→                          y="-6"
+   683→                          textAnchor="middle"
+   684→                          fontSize="10"
+   685→                          fontWeight="700"
+   686→                          fill="#d97706"
+   687→                        >
+   688→                          N
+   689→                        </text>
+   690→                        <line
+   691→                          x1="0"
+   692→                          y1="-2"
+   693→                          x2="0"
+   694→                          y2="8"
+   695→                          stroke="#cbd5e1"
+   696→                          strokeWidth="1.5"
+   697→                        />
+   698→                      </g>
+   699→                    </svg>
+   700→
+   701→                    {/* Legend */}
+   702→                    <div className="flex items-center justify-center gap-6 mt-4 text-xs text-slate-500">
+   703→                      <div className="flex items-center gap-2">
+   704→                        <span className="w-3 h-3 rounded-sm bg-amber-500" />
+   705→                        Wilayah Utama
+   706→                      </div>
+   707→                      <div className="flex items-center gap-2">
+   708→                        <span className="w-3 h-3 rounded-sm bg-slate-300" />
+   709→                        Wilayah Lainnya
+   710→                      </div>
+   711→                    </div>
+   712→                  </CardContent>
+   713→                </Card>
+   714→              </FadeIn>
+   715→
+   716→              {/* Region List Cards */}
+   717→              <div className="space-y-3 max-h-[600px] overflow-y-auto pr-1 custom-scrollbar">
+   718→                {regions.map((r, i) => {
+   719→                  const isActive = activeRegion === r.id;
+   720→                  return (
+   721→                    <FadeIn key={r.id} delay={i * 0.05}>
+   722→                      <button
+   723→                        type="button"
+   724→                        onClick={() => handleRegionClick(r.id)}
+   725→                        className={`w-full text-left rounded-xl border p-4 transition-all duration-200 ${
+   726→                          isActive
+   727→                            ? r.primary
+   728→                              ? "border-amber-400 bg-amber-50 shadow-md"
+   729→                              : "border-slate-400 bg-slate-50 shadow-md"
+   730→                            : "border-slate-200 bg-white hover:border-amber-300 hover:shadow-sm"
+   731→                        }`}
+   732→                      >
+   733→                        <div className="flex items-center justify-between gap-3">
+   734→                          <div className="flex items-center gap-3">
+   735→                            <div
+   736→                              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+   737→                                r.primary
+   738→                                  ? isActive
+   739→                                    ? "bg-amber-500"
+   740→                                    : "bg-amber-100"
+   741→                                  : isActive
+   742→                                  ? "bg-slate-400"
+   743→                                  : "bg-slate-100"
+   744→                              }`}
+   745→                            >
+   746→                              <MapPin
+   747→                                className={`w-4 h-4 ${
+   748→                                  r.primary
+   749→                                    ? isActive
+   750→                                      ? "text-white"
+   751→                                      : "text-amber-700"
+   752→                                    : isActive
+   753→                                    ? "text-white"
+   754→                                    : "text-slate-500"
+   755→                                }`}
+   756→                              />
+   757→                            </div>
+   758→                            <div>
+   759→                              <div className="flex items-center gap-2">
+   760→                                <span
+   761→                                  className={`text-sm font-semibold ${
+   762→                                    isActive
+   763→                                      ? "text-slate-900"
+   764→                                      : "text-slate-800"
+   765→                                  }`}
+   766→                                >
+   767→                                  {r.name}
+   768→                                </span>
+   769→                                {r.primary && (
+   770→                                  <Badge className="text-[10px] font-semibold bg-amber-100 text-amber-700 hover:bg-amber-100 px-1.5 py-0">
+   771→                                    Utama
+   772→                                  </Badge>
+   773→                                )}
+   774→                              </div>
+   775→                              <p className="text-xs text-slate-500 mt-0.5">
+   776→                                {r.cities}
+   777→                              </p>
+   778→                            </div>
+   779→                          </div>
+   780→                        </div>
+   781→                      </button>
+   782→                    </FadeIn>
+   783→                  );
+   784→                })}
+   785→              </div>
+   786→            </div>
+   787→          </div>
+   788→        </section>
+   789→
+   790→        {/* ========================= FAQ SECTION ========================== */}
+   791→        <section className="py-20 md:py-28 bg-slate-50">
+   792→          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+   793→            <SectionHeading
+   794→              badge="FAQ"
+   795→              title="Pertanyaan yang Sering Diajukan"
+   796→              description="Temukan jawaban atas pertanyaan umum tentang layanan fabrikasi tangki migas kami."
+   797→            />
+   798→
+   799→            <FadeIn>
+   800→              <Accordion
+   801→                type="single"
+   802→                collapsible
+   803→                className="space-y-3"
+   804→              >
+   805→                {faqItems.map((item, i) => (
+   806→                  <AccordionItem
+   807→                    key={i}
+   808→                    value={`faq-${i}`}
+   809→                    className="bg-white rounded-xl border border-slate-200 px-6 shadow-sm data-[state=open]:shadow-md transition-shadow"
+   810→                  >
+   811→                    <AccordionTrigger className="text-sm sm:text-base font-semibold text-slate-800 hover:text-amber-700 hover:no-underline py-5">
+   812→                      {item.question}
+   813→                    </AccordionTrigger>
+   814→                    <AccordionContent className="text-sm text-slate-600 leading-relaxed">
+   815→                      {item.answer}
+   816→                    </AccordionContent>
+   817→                  </AccordionItem>
+   818→                ))}
+   819→              </Accordion>
+   820→            </FadeIn>
+   821→          </div>
+   822→        </section>
+   823→      </main>
+   824→
+   825→      <Footer />
+   826→      <BackToTop />
+   827→    </div>
+   828→  );
+   829→}
+   830→
