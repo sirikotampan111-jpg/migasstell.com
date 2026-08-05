@@ -98,3 +98,24 @@ Stage Summary:
 - Shared layout components: Navbar (with active link highlighting), Footer, BackToTop, FadeIn, SectionHeading
 - All pages properly linked via navigation
 - Mobile-responsive design maintained
+---
+Task ID: 1
+Agent: Main
+Task: Update address and add certifications to Navbar
+
+Work Log:
+- Updated Navbar with new top bar showing address (Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia)
+- Added 4 certification badges: ISO 9001 Certified, ASME Certified, S U U2, IATA Strategic Partner
+- Certifications shown in desktop top bar with icons, and in mobile menu as styled badges
+- Updated address in Footer.tsx (Kontak section)
+- Updated address in kontak/page.tsx (sidebar info)
+- Increased page header padding from pt-24 to pt-28 on layanan and kontak pages to account for taller navbar
+- Home page hero uses transparent top bar overlay (no padding change needed)
+- Ran lint clean
+- Verified all 3 pages return correct content via curl
+- Committed changes, GitHub push failed due to expired token
+
+Stage Summary:
+- Address updated across all 3 files: Navbar, Footer, Kontak page
+- 4 certifications visible in desktop top bar and mobile menu
+- GitHub token expired - needs new token from user to push
