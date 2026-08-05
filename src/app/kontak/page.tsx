@@ -9,6 +9,9 @@ import {
   Mail,
   MapPin,
   Clock,
+  User,
+  Globe,
+  Building2,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -136,7 +139,7 @@ const faqItems = [
   {
     question: "Bagaimana cara mendapatkan penawaran proyek?",
     answer:
-      "Anda dapat menghubungi tim kami melalui formulir kontak di halaman ini, mengirim email ke info@migasstell.com, atau menelepon langsung di +62 800 000 000. Sertakan informasi tentang jenis tangki, kapasitas, material, lokasi proyek, dan timeline yang diharapkan. Tim kami akan merespons dalam 1-2 hari kerja dengan penawaran teknis dan komersial yang detail.",
+      "Anda dapat menghubungi tim kami melalui formulir kontak di halaman ini, mengirim email ke sales01@aweco.co.id, atau menelepon langsung di +62 343 858 458 / WhatsApp 08123 140 1985. Sertakan informasi tentang jenis tangki, kapasitas, material, lokasi proyek, dan timeline yang diharapkan. Tim kami akan merespons dalam 1-2 hari kerja dengan penawaran teknis dan komersial yang detail.",
   },
 ];
 
@@ -247,7 +250,7 @@ export default function KontakPage() {
                       <ChevronRight className="w-4 h-4 ml-1.5" />
                     </Button>
                   </a>
-                  <a href="tel:+62800000000">
+                  <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer">
                     <Button
                       size="lg"
                       variant="outline"
@@ -395,6 +398,34 @@ export default function KontakPage() {
                     <CardContent className="space-y-4">
                       <div className="flex items-start gap-3">
                         <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                          <Building2 className="w-4 h-4 text-amber-700" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-slate-900">
+                            Perusahaan
+                          </p>
+                          <p className="text-sm text-slate-500">
+                            PT AWECO INDOSTEEL PERKASA
+                          </p>
+                        </div>
+                      </div>
+                      <Separator className="bg-slate-100" />
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                          <User className="w-4 h-4 text-amber-700" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-slate-900">
+                            Sales Engineer
+                          </p>
+                          <p className="text-sm text-slate-500">
+                            Agus Rochmad Mujiyanto
+                          </p>
+                        </div>
+                      </div>
+                      <Separator className="bg-slate-100" />
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
                           <MapPin className="w-4 h-4 text-amber-700" />
                         </div>
                         <div>
@@ -415,12 +446,17 @@ export default function KontakPage() {
                           <p className="text-sm font-medium text-slate-900">
                             Telepon
                           </p>
-                          <a
-                            href="tel:+62800000000"
-                            className="text-sm text-amber-700 hover:text-amber-800 transition-colors"
-                          >
-                            +62 800 000 000
-                          </a>
+                          <div className="text-sm space-y-0.5">
+                            <div>
+                              <a href="tel:+62343858458" className="text-amber-700 hover:text-amber-800 transition-colors">
+                                +62 343 858 458
+                              </a>
+                              <span className="text-slate-300 mx-1.5">|</span>
+                              <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer" className="text-amber-700 hover:text-amber-800 transition-colors">
+                                08123 140 1985 (WhatsApp)
+                              </a>
+                            </div>
+                          </div>
                         </div>
                       </div>
                       <Separator className="bg-slate-100" />
@@ -432,11 +468,22 @@ export default function KontakPage() {
                           <p className="text-sm font-medium text-slate-900">
                             Email
                           </p>
-                          <a
-                            href="mailto:info@migasstell.com"
-                            className="text-sm text-amber-700 hover:text-amber-800 transition-colors"
-                          >
-                            info@migasstell.com
+                          <a href="mailto:sales01@aweco.co.id" className="text-sm text-amber-700 hover:text-amber-800 transition-colors">
+                            sales01@aweco.co.id
+                          </a>
+                        </div>
+                      </div>
+                      <Separator className="bg-slate-100" />
+                      <div className="flex items-start gap-3">
+                        <div className="w-9 h-9 rounded-lg bg-amber-100 flex items-center justify-center shrink-0 mt-0.5">
+                          <Globe className="w-4 h-4 text-amber-700" />
+                        </div>
+                        <div>
+                          <p className="text-sm font-medium text-slate-900">
+                            Website
+                          </p>
+                          <a href="https://www.aweco.co.id" target="_blank" rel="noopener noreferrer" className="text-sm text-amber-700 hover:text-amber-800 transition-colors">
+                            www.aweco.co.id
                           </a>
                         </div>
                       </div>
@@ -450,7 +497,7 @@ export default function KontakPage() {
                             Jam Operasional
                           </p>
                           <p className="text-sm text-slate-500">
-                            Senin – Jumat, 08:00 – 17:00 WITA
+                            Senin – Jumat, 08:00 – 17:00 WIB
                           </p>
                         </div>
                       </div>
@@ -499,10 +546,10 @@ export default function KontakPage() {
                         tangki proyek Anda. Tim engineering kami siap membantu
                         menganalisis spesifikasi dan memberikan rekomendasi terbaik.
                       </p>
-                      <a href="tel:+62800000000">
+                      <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer">
                         <Button className="w-full bg-white text-amber-800 hover:bg-amber-50 font-semibold">
                           <Phone className="w-4 h-4 mr-2" />
-                          +62 800 000 000
+                          WhatsApp: 08123 140 1985
                         </Button>
                       </a>
                     </CardContent>

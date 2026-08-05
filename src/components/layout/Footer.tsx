@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, Mail, Globe, Building2 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 export default function Footer() {
@@ -24,6 +24,10 @@ export default function Footer() {
                 Migas <span className="text-amber-500">Stell</span>
               </span>
             </Link>
+            <p className="text-sm font-semibold text-slate-300 mb-1 flex items-center gap-1.5">
+              <Building2 className="w-3.5 h-3.5 text-amber-500" />
+              PT AWECO INDOSTEEL PERKASA
+            </p>
             <p className="text-sm leading-relaxed">
               Kontraktor fabrikasi tangki migas terpercaya untuk proyek industri
               di seluruh Indonesia dan Timor-Leste.
@@ -105,16 +109,32 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2">
-                <MapPin className="w-3.5 h-3.5 text-amber-500" />
-                Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia
+                <Building2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span>PT AWECO INDOSTEEL PERKASA</span>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-amber-500" />
-                +62 800 000 000
+                <MapPin className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <span>Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-amber-500" />
-                info@migasstell.com
+                <Phone className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <div>
+                  <a href="tel:+62343858458" className="hover:text-amber-400 transition-colors">+62 343 858 458</a>
+                  <span className="text-slate-600 mx-1">|</span>
+                  <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">08123 140 1985</a>
+                </div>
+              </li>
+              <li className="flex items-center gap-2">
+                <Mail className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <a href="mailto:sales01@aweco.co.id" className="hover:text-amber-400 transition-colors">
+                  sales01@aweco.co.id
+                </a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Globe className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+                <a href="https://www.aweco.co.id" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition-colors">
+                  www.aweco.co.id
+                </a>
               </li>
             </ul>
           </div>
@@ -141,7 +161,7 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
           <p>
-            &copy; {new Date().getFullYear()} Migas Stell. All rights reserved.
+            &copy; {new Date().getFullYear()} PT AWECO INDOSTEEL PERKASA. All rights reserved.
           </p>
           <p>Kontraktor Fabrikasi Tangki Migas Indonesia</p>
         </div>

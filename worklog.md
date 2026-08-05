@@ -119,3 +119,25 @@ Stage Summary:
 - Address updated across all 3 files: Navbar, Footer, Kontak page
 - 4 certifications visible in desktop top bar and mobile menu
 - GitHub token expired - needs new token from user to push
+
+---
+Task ID: 2
+Agent: Main
+Task: Update all contact info with PT AWECO INDOSTEEL PERKASA business card data
+
+Work Log:
+- Updated Navbar top bar: Company name (PT AWECO INDOSTEEL PERKASA), phone (+62 343 858 458), email (sales01@aweco.co.id), address, 4 certifications
+- Updated Navbar mobile menu: Company name, phone + WhatsApp, email, address, certification badges
+- Changed Hubungi Kami CTA buttons to link to wa.me/6281231401985
+- Updated Footer: Added company name (PT AWECO INDOSTEEL PERKASA), real phone numbers, email, website (aweco.co.id), address
+- Updated copyright to PT AWECO INDOSTEEL PERKASA
+- Updated Kontak page sidebar: Added company, sales engineer (Agus Rochmad Mujiyanto), address, phone + WhatsApp, email, website, WIB timezone
+- Updated Konsultasi Gratis card to WhatsApp link
+- Updated FAQ answer with real contact info
+- All placeholder contacts (+62 800 000 000, info@migasstell.com) replaced
+- Lint clean, all pages verified
+
+Stage Summary:
+- Full business card data integrated across Navbar, Footer, and Kontak page
+- All CTA buttons now link to WhatsApp (08123 140 1985)
+- Company: PT AWECO INDOSTEEL PERKASA, Sales: Agus Rochmad Mujiyanto

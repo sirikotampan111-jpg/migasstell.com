@@ -5,7 +5,17 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Menu, X, Phone, MapPin, ShieldCheck, Award, Plane } from "lucide-react";
+import {
+  Menu,
+  X,
+  Phone,
+  MapPin,
+  Mail,
+  ShieldCheck,
+  Award,
+  Plane,
+  Building2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navLinks = [
@@ -15,8 +25,8 @@ const navLinks = [
 ];
 
 const certifications = [
-  { label: "ISO 9001 Certified", icon: ShieldCheck },
-  { label: "ASME Certified", icon: ShieldCheck },
+  { label: "ISO 9001", icon: ShieldCheck },
+  { label: "ASME", icon: ShieldCheck },
   { label: "S U U2", icon: Award },
   { label: "IATA Strategic Partner", icon: Plane },
 ];
@@ -39,41 +49,66 @@ export default function Navbar() {
   }, []);
 
   const isHome = pathname === "/";
-  const isScrolledOrNotHome = scrolled || !isHome;
+  const dark = scrolled || !isHome;
 
-  const topBarBg = isScrolledOrNotHome
+  const topBarBg = dark
     ? "border-slate-100 bg-slate-50/80"
     : "border-white/10 bg-black/10";
 
-  const topBarText = isScrolledOrNotHome ? "text-slate-500" : "text-white/70";
+  const txt = dark ? "text-slate-500" : "text-white/70";
 
   return (
     <header
       className={[
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolledOrNotHome
+        dark
           ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-slate-200/60"
           : "bg-transparent",
       ].join(" ")}
     >
-      {/* Top Bar - Address and Certifications */}
+      {/* ====== Top Bar ====== */}
       <div
         className={[
           "hidden lg:block border-b transition-colors duration-300",
           topBarBg,
         ].join(" ")}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-9 text-[11px]">
-          <div className={"flex items-center gap-1.5 " + topBarText}>
-            <MapPin className="w-3 h-3" />
-            <span>Raya Wonoayu 26C Gempol, Pasuruan 67155, East Java, Indonesia</span>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-10 text-[11px]">
+          {/* Left: Company + Phone + Address */}
+          <div className={"flex items-center gap-4 " + txt}>
+            <span className="flex items-center gap-1.5 font-semibold tracking-wide uppercase">
+              <Building2 className="w-3 h-3" />
+              PT AWECO INDOSTEEL PERKASA
+            </span>
+            <span className="w-px h-3.5 bg-current opacity-30" />
+            <a
+              href="tel:+62343858458"
+              className="flex items-center gap-1 hover:opacity-80 transition-opacity"
+            >
+              <Phone className="w-3 h-3" />
+              +62 343 858 458
+            </a>
+            <span className="w-px h-3.5 bg-current opacity-30" />
+            <a
+              href="mailto:sales01@aweco.co.id"
+              className="flex items-center gap-1 hover:opacity-80 transition-opacity"
+            >
+              <Mail className="w-3 h-3" />
+              sales01@aweco.co.id
+            </a>
           </div>
 
-          <div className="flex items-center gap-3">
+          {/* Right: Address + Certifications */}
+          <div className={"flex items-center gap-3 " + txt}>
+            <span className="flex items-center gap-1">
+              <MapPin className="w-3 h-3" />
+              Raya Wonoayu 26C Gempol, Pasuruan 67155
+            </span>
+            <span className="w-px h-3.5 bg-current opacity-30" />
             {certifications.map((cert) => (
               <span
                 key={cert.label}
-                className={"flex items-center gap-1 font-medium " + topBarText}
+                className="flex items-center gap-1 font-medium"
               >
                 <cert.icon className="w-3 h-3" />
                 {cert.label}
@@ -83,7 +118,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Main Nav */}
+      {/* ====== Main Nav ====== */}
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 group">
           <Image
@@ -96,7 +131,7 @@ export default function Navbar() {
           <span
             className={
               "text-lg font-bold tracking-tight transition-colors " +
-              (isScrolledOrNotHome ? "text-slate-900" : "text-white")
+              (dark ? "text-slate-900" : "text-white")
             }
           >
             Migas <span className="text-amber-500">Stell</span>
@@ -112,10 +147,10 @@ export default function Navbar() {
               className={
                 "px-4 py-2 text-sm font-medium rounded-md transition-colors " +
                 (pathname === l.href
-                  ? isScrolledOrNotHome
+                  ? dark
                     ? "text-amber-700 bg-amber-50"
                     : "text-amber-300 bg-white/10"
-                  : isScrolledOrNotHome
+                  : dark
                   ? "text-slate-700 hover:text-amber-700 hover:bg-amber-50"
                   : "text-white/90 hover:text-white hover:bg-white/10")
               }
@@ -123,7 +158,7 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          <Link href="/kontak">
+          <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer">
             <Button
               size="sm"
               className="ml-3 bg-amber-600 hover:bg-amber-700 text-white"
@@ -131,7 +166,7 @@ export default function Navbar() {
               Hubungi Kami
               <Phone className="w-3.5 h-3.5 ml-1.5" />
             </Button>
-          </Link>
+          </a>
         </div>
 
         {/* Mobile Toggle */}
@@ -140,7 +175,7 @@ export default function Navbar() {
           onClick={() => setOpen(!open)}
           aria-label="Toggle navigation"
         >
-          {isScrolledOrNotHome ? (
+          {dark ? (
             open ? (
               <X className="w-6 h-6 text-slate-900" />
             ) : (
@@ -154,7 +189,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Menu */}
+      {/* ====== Mobile Menu ====== */}
       {open && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
@@ -162,10 +197,31 @@ export default function Navbar() {
           className="lg:hidden bg-white border-b border-slate-200 shadow-lg"
         >
           <div className="px-4 py-4 space-y-1">
-            {/* Mobile address */}
-            <div className="flex items-center gap-1.5 text-xs text-slate-500 px-3 pb-3 mb-2 border-b border-slate-100">
-              <MapPin className="w-3 h-3 shrink-0" />
-              <span>Raya Wonoayu 26C Gempol, Pasuruan 67155</span>
+            {/* Company info */}
+            <div className="px-3 pb-3 mb-2 border-b border-slate-100 space-y-2">
+              <p className="text-xs font-semibold text-slate-800 uppercase tracking-wider">
+                PT AWECO INDOSTEEL PERKASA
+              </p>
+              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <Phone className="w-3 h-3 shrink-0" />
+                <a href="tel:+62343858458" className="hover:text-amber-700 transition-colors">
+                  +62 343 858 458
+                </a>
+                <span className="text-slate-300">|</span>
+                <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 transition-colors">
+                  08123 140 1985
+                </a>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <Mail className="w-3 h-3 shrink-0" />
+                <a href="mailto:sales01@aweco.co.id" className="hover:text-amber-700 transition-colors">
+                  sales01@aweco.co.id
+                </a>
+              </div>
+              <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                <MapPin className="w-3 h-3 shrink-0" />
+                <span>Raya Wonoayu 26C Gempol, Pasuruan 67155</span>
+              </div>
             </div>
 
             {navLinks.map((l) => (
@@ -201,12 +257,12 @@ export default function Navbar() {
               </div>
             </div>
 
-            <Link href="/kontak">
+            <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer">
               <Button className="w-full mt-3 bg-amber-600 hover:bg-amber-700 text-white">
                 Hubungi Kami
                 <Phone className="w-3.5 h-3.5 ml-1.5" />
               </Button>
-            </Link>
+            </a>
           </div>
         </motion.div>
       )}
