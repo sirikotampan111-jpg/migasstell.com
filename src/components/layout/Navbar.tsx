@@ -204,7 +204,7 @@ export default function Navbar() {
               </p>
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Phone className="w-3 h-3 shrink-0" />
-                <a href="tel:+62343858458" className="hover:text-amber-700 transition-colors">
+                <a href="tel:+6281231401985" className="hover:text-amber-700 transition-colors">
                   +62 343 858 458
                 </a>
                 <span className="text-slate-300">|</span>
