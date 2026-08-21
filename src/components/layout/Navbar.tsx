@@ -86,7 +86,7 @@ export default function Navbar() {
               className="flex items-center gap-1 hover:opacity-80 transition-opacity"
             >
               <Phone className="w-3 h-3" />
-              +62 343 858 458
+              +62 812-3140-1985
             </a>
             <span className="w-px h-3.5 bg-current opacity-30" />
             <a
@@ -205,11 +205,11 @@ export default function Navbar() {
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
                 <Phone className="w-3 h-3 shrink-0" />
                 <a href="tel:+6281231401985" className="hover:text-amber-700 transition-colors">
-                  +62 343 858 458
+                  +62 812 3140 1985
                 </a>
                 <span className="text-slate-300">|</span>
                 <a href="https://wa.me/6281231401985" target="_blank" rel="noopener noreferrer" className="hover:text-amber-700 transition-colors">
-                  08123 140 1985
+                  0812 3140 1985
                 </a>
               </div>
               <div className="flex items-center gap-1.5 text-xs text-slate-500">
