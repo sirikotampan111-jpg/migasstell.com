@@ -18,7 +18,20 @@ export const metadata: Metadata = {
     "Migas Stell - Pembuatan Tangki Migas & Fabrikasi Tangki Industri Indonesia",
   description:
     "Migas Stell menyediakan layanan fabrikasi tangki migas Pertamina, tangki BBM, tangki avtur, tangki solar industri, tangki gas LPG, skid tank, pressure vessel, piping, dan instalasi tangki industri untuk sektor migas, LNG, petrokimia, refinery, energi, dan manufaktur di seluruh Indonesia serta Timor-Leste.",
+  
   keywords: [
+    // Keyword utama
+    "jual tangki migas Pertamina",
+    "jual tangki BBM volume 1",
+    "jual tangki avtur",
+    "jual tangki refueller",
+    "jual tangki merah putih",
+    "jual tangki biru putih",
+    "jual tangki solar industri",
+    "jual tangki gas LPG skidtank",
+    "jual tangki storage",
+
+    // Keyword produk dan fabrikasi
     "tangki migas Pertamina",
     "tangki avtur bridge",
     "tangki refueller",
@@ -34,22 +47,14 @@ export const metadata: Metadata = {
     "tangki kapsul",
     "tangki pendam",
     "tangki volume 1",
-    "tangki ber tekanan tinggi",
+    "tangki bertekanan tinggi",
     "tangki semi bottom",
     "tangki full bottom",
     "skidtank",
     "pembuatan tangki migas",
-    "fabrikasi tangki Balikpapan",
-    "storage tank Bontang",
-    "kontraktor tangki migas Papua",
-    "fabrikasi tangki Sorong",
-    "tangki industri Sulawesi",
-    "pressure vessel Morowali",
-    "oil storage tank Indonesia",
-    "steel tank fabrication Indonesia",
-    "pembuatan tangki Timor-Leste",
-    "fabrikasi tangki migas Kalimantan",
     "tangki penyimpanan",
+
+    // Keyword industri dan layanan
     "pressure vessel",
     "piping fabrication",
     "erection tank",
@@ -57,6 +62,18 @@ export const metadata: Metadata = {
     "migas Indonesia",
     "LNG tank",
     "refinery tank",
+    "oil storage tank Indonesia",
+    "steel tank fabrication Indonesia",
+
+    // Keyword lokasi
+    "fabrikasi tangki Balikpapan",
+    "storage tank Bontang",
+    "kontraktor tangki migas Papua",
+    "fabrikasi tangki Sorong",
+    "tangki industri Sulawesi",
+    "pressure vessel Morowali",
+    "pembuatan tangki Timor-Leste",
+    "fabrikasi tangki migas Kalimantan",
   ],
   authors: [{ name: "Migas Stell" }],
   icons: {
