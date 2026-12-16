@@ -503,5 +503,11 @@ export default function Beranda() {
                 fabrikasi tangki, storage tank, pressure vessel,
                 dan piping industri.
               </p>
-            a
-     <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+            
+     There was an error committing your changes: sirikotampan111-jpg has committed since you started editing. See what changed
+Commit message
+Add CTA section for project fabrication consultation
+Copilot commit message generated: Add CTA section for project fabrication consultation
+Extended description
+Add an optional extended description...
+
