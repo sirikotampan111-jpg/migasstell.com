@@ -503,5 +503,5 @@ export default function Beranda() {
                 fabrikasi tangki, storage tank, pressure vessel,
                 dan piping industri.
               </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row justify-center items-ce
+            a
+     <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
