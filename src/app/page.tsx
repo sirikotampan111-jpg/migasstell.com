@@ -7,13 +7,9 @@ import {
   Shield,
   Factory,
   Wrench,
-  Fuel,
   Pipette,
   HardHat,
   Truck,
-  Target,
-  Award,
-  Clock,
   Droplets,
   Flame,
   Cog,
@@ -150,7 +146,6 @@ export default function Beranda() {
       <Navbar />
 
       <main className="flex-1">
-
         {/* =================================================
             HERO
         ================================================= */}
@@ -178,7 +173,6 @@ export default function Beranda() {
           />
 
           <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 text-center">
-
             <FadeIn>
               <Badge className="mb-6 px-4 py-2 text-xs font-semibold uppercase tracking-wider bg-white/10 text-white border-white/20 hover:bg-white/10">
                 Industrial Fabrication Solutions
@@ -205,7 +199,6 @@ export default function Beranda() {
 
             <FadeIn delay={0.3}>
               <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-
                 <Link href="/kontak">
                   <Button
                     size="lg"
@@ -226,13 +219,11 @@ export default function Beranda() {
                     <ChevronRight className="w-4 h-4 ml-1" />
                   </Button>
                 </Link>
-
               </div>
             </FadeIn>
 
             <FadeIn delay={0.4}>
               <div className="mt-14 flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-
                 <div className="flex items-center gap-2 text-sm text-slate-200">
                   <Shield className="w-5 h-5 text-[#F5A623]" />
                   <span>Quality Oriented</span>
@@ -247,10 +238,8 @@ export default function Beranda() {
                   <Settings className="w-5 h-5 text-[#F5A623]" />
                   <span>Industrial Solutions</span>
                 </div>
-
               </div>
             </FadeIn>
-
           </div>
 
           <motion.div
@@ -264,7 +253,6 @@ export default function Beranda() {
               <div className="w-1.5 h-2.5 rounded-full bg-[#F5A623]" />
             </div>
           </motion.div>
-
         </section>
 
         {/* =================================================
@@ -273,7 +261,6 @@ export default function Beranda() {
 
         <section className="py-16 md:py-20 bg-white">
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-
             <FadeIn>
               <p className="text-sm font-semibold uppercase tracking-wider text-[#B77916] mb-4">
                 Tentang Migas Stell
@@ -292,7 +279,6 @@ export default function Beranda() {
                 perpipaan untuk mendukung kebutuhan proyek industri.
               </p>
             </FadeIn>
-
           </div>
         </section>
 
@@ -305,7 +291,6 @@ export default function Beranda() {
           aria-labelledby="services-title"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <SectionHeading
               badge="Layanan Kami"
               title="Jasa Fabrikasi Tangki dan Piping Industri"
@@ -313,14 +298,10 @@ export default function Beranda() {
             />
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
               {services.map((service, index) => (
                 <FadeIn key={service.title} delay={index * 0.08}>
-
                   <Card className="h-full bg-white border-slate-200 hover:border-[#D9A441] hover:shadow-md transition-all duration-300 group">
-
                     <CardHeader className="pb-3">
-
                       <div className="w-12 h-12 rounded-lg bg-[#FDF3DF] flex items-center justify-center mb-3 group-hover:bg-[#F9E7BF] transition-colors">
                         <service.icon className="w-6 h-6 text-[#9A6717]" />
                       </div>
@@ -328,11 +309,9 @@ export default function Beranda() {
                       <CardTitle className="text-lg font-semibold text-[#182B45] leading-snug">
                         {service.title}
                       </CardTitle>
-
                     </CardHeader>
 
                     <CardContent>
-
                       <CardDescription className="text-sm text-slate-600 leading-relaxed mb-4">
                         {service.description}
                       </CardDescription>
@@ -348,14 +327,10 @@ export default function Beranda() {
                           </Badge>
                         ))}
                       </div>
-
                     </CardContent>
-
                   </Card>
-
                 </FadeIn>
               ))}
-
             </div>
 
             <FadeIn delay={0.3} className="text-center mt-10">
@@ -369,7 +344,6 @@ export default function Beranda() {
                 </Button>
               </Link>
             </FadeIn>
-
           </div>
         </section>
 
@@ -379,7 +353,6 @@ export default function Beranda() {
 
         <section className="bg-[#182B45] py-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <div className="text-center mb-10">
               <p className="text-sm font-semibold uppercase tracking-wider text-[#F5A623] mb-3">
                 Sektor Industri
@@ -396,12 +369,9 @@ export default function Beranda() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
-
               {industries.map((item, index) => (
                 <FadeIn key={item.label} delay={index * 0.06}>
-
                   <div className="flex flex-col items-center text-center gap-3 group">
-
                     <div className="w-14 h-14 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-[#F5A623] group-hover:border-[#F5A623] transition-colors">
                       <item.icon className="w-6 h-6 text-[#F5A623] group-hover:text-[#182B45] transition-colors" />
                     </div>
@@ -409,12 +379,9 @@ export default function Beranda() {
                     <span className="text-sm font-medium text-slate-200">
                       {item.label}
                     </span>
-
                   </div>
-
                 </FadeIn>
               ))}
-
             </div>
           </div>
         </section>
@@ -424,9 +391,7 @@ export default function Beranda() {
         ================================================= */}
 
         <section className="py-20 md:py-24 bg-white">
-
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <SectionHeading
               badge="Lingkup Pekerjaan"
               title="Proses Pekerjaan yang Terstruktur"
@@ -434,12 +399,9 @@ export default function Beranda() {
             />
 
             <div className="grid md:grid-cols-3 gap-8">
-
               {capabilities.map((item, index) => (
                 <FadeIn key={item.title} delay={index * 0.1}>
-
                   <div className="h-full border border-slate-200 rounded-xl p-7 hover:border-[#D9A441] transition-colors">
-
                     <div className="w-12 h-12 rounded-lg bg-[#FDF3DF] flex items-center justify-center mb-5">
                       <item.icon className="w-6 h-6 text-[#9A6717]" />
                     </div>
@@ -451,16 +413,11 @@ export default function Beranda() {
                     <p className="text-sm text-slate-600 leading-relaxed">
                       {item.description}
                     </p>
-
                   </div>
-
                 </FadeIn>
               ))}
-
             </div>
-
           </div>
-
         </section>
 
         {/* =================================================
@@ -468,9 +425,7 @@ export default function Beranda() {
         ================================================= */}
 
         <section className="py-20 md:py-28 bg-slate-50">
-
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <SectionHeading
               badge="Keunggulan Kami"
               title="Mengutamakan Kualitas dan Kebutuhan Proyek"
@@ -478,14 +433,10 @@ export default function Beranda() {
             />
 
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-
               {strengths.map((item, index) => (
                 <FadeIn key={item.title} delay={index * 0.08}>
-
                   <Card className="h-full bg-white border-slate-200 hover:border-[#D9A441] hover:shadow-md transition-all duration-300">
-
                     <CardHeader className="pb-3">
-
                       <div className="w-12 h-12 rounded-lg bg-[#FDF3DF] flex items-center justify-center mb-3">
                         <item.icon className="w-6 h-6 text-[#9A6717]" />
                       </div>
@@ -493,7 +444,6 @@ export default function Beranda() {
                       <CardTitle className="text-lg font-semibold text-[#182B45]">
                         {item.title}
                       </CardTitle>
-
                     </CardHeader>
 
                     <CardContent>
@@ -501,16 +451,11 @@ export default function Beranda() {
                         {item.description}
                       </p>
                     </CardContent>
-
                   </Card>
-
                 </FadeIn>
               ))}
-
             </div>
-
           </div>
-
         </section>
 
         {/* =================================================
@@ -518,12 +463,9 @@ export default function Beranda() {
         ================================================= */}
 
         <section className="py-16 md:py-20 bg-white">
-
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-
             <FadeIn>
               <div className="bg-[#182B45] rounded-2xl p-8 md:p-12 text-center">
-
                 <p className="text-sm font-semibold uppercase tracking-wider text-[#F5A623] mb-4">
                   Cakupan Layanan
                 </p>
@@ -538,12 +480,9 @@ export default function Beranda() {
                   termasuk Kalimantan, Papua, Sulawesi, serta
                   wilayah lainnya berdasarkan kebutuhan dan kesepakatan proyek.
                 </p>
-
               </div>
             </FadeIn>
-
           </div>
-
         </section>
 
         {/* =================================================
@@ -551,21 +490,18 @@ export default function Beranda() {
         ================================================= */}
 
         <section className="bg-[#F5A623] py-16 md:py-20">
-
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-
             <FadeIn>
-
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#182B45] leading-tight max-w-3xl mx-auto">
                 Diskusikan Kebutuhan Fabrikasi Proyek Industri Anda
               </h2>
-
             </FadeIn>
 
             <FadeIn delay={0.1}>
-
               <p className="mt-5 text-base sm:text-lg text-[#34465B] max-w-2xl mx-auto leading-relaxed">
                 Hubungi tim Migas Stell untuk konsultasi kebutuhan
                 fabrikasi tangki, storage tank, pressure vessel,
                 dan piping industri.
-      
+              </p>
+
+              <div className="mt-8 flex flex-col sm:flex-row justify-center items-ce
