@@ -503,11 +503,36 @@ export default function Beranda() {
                 fabrikasi tangki, storage tank, pressure vessel,
                 dan piping industri.
               </p>
-            
-     There was an error committing your changes: sirikotampan111-jpg has committed since you started editing. See what changed
-Commit message
-Add CTA section for project fabrication consultation
-Copilot commit message generated: Add CTA section for project fabrication consultation
-Extended description
-Add an optional extended description...
 
+              <div className="mt-8 flex flex-col sm:flex-row justify-center items-center gap-4">
+                <Link href="/kontak">
+                  <Button
+                    size="lg"
+                    className="bg-[#182B45] hover:bg-[#243D5E] text-white font-semibold px-8 py-6"
+                  >
+                    Hubungi Kami
+                    <Phone className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+
+                <Link href="/layanan">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-[#182B45] text-[#182B45] hover:bg-[#182B45] hover:text-white font-semibold px-8 py-6"
+                  >
+                    Pelajari Layanan
+                    <ChevronRight className="w-4 h-4 ml-2" />
+                  </Button>
+                </Link>
+              </div>
+            </FadeIn>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+      <BackToTop />
+    </div>
+  );
+}
