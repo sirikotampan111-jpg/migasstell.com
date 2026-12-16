@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -6,87 +7,121 @@ import { Toaster } from "@/components/ui/toaster";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
+const SITE_URL = "https://migasstell.com";
+
 export const metadata: Metadata = {
-  title:
-    "Migas Stell - Pembuatan Tangki Migas & Fabrikasi Tangki Industri Indonesia",
+  metadataBase: new URL(SITE_URL),
+
+  title: {
+    default:
+      "Migas Stell | Fabrikasi Tangki dan Peralatan Industri Migas",
+    template: "%s | Migas Stell",
+  },
+
   description:
-    "Migas Stell menyediakan layanan fabrikasi tangki migas Pertamina, tangki BBM, tangki avtur, tangki solar industri, tangki gas LPG, skid tank, pressure vessel, piping, dan instalasi tangki industri untuk sektor migas, LNG, petrokimia, refinery, energi, dan manufaktur di seluruh Indonesia serta Timor-Leste.",
-  
+    "Migas Stell menyediakan jasa fabrikasi dan pembuatan tangki industri, storage tank, tangki BBM, skid tank, pressure vessel, serta piping untuk kebutuhan sektor minyak, gas, energi, dan manufaktur di Indonesia.",
+
+  applicationName: "Migas Stell",
+
   keywords: [
-    // Keyword utama
-    "jual tangki migas Pertamina",
-    "jual tangki BBM volume 1",
-    "jual tangki avtur",
-    "jual tangki refueller",
-    "jual tangki merah putih",
-    "jual tangki biru putih",
-    "jual tangki solar industri",
-    "jual tangki gas LPG skidtank",
-    "jual tangki storage",
-
-    // Keyword produk dan fabrikasi
-    "tangki migas Pertamina",
-    "tangki avtur bridge",
-    "tangki refueller",
-    "tangki BBM",
-    "tangki merah putih",
-    "tangki biru putih",
+    "jasa fabrikasi tangki",
+    "pembuatan tangki industri",
+    "fabrikasi tangki migas",
+    "fabrikasi tangki BBM",
+    "storage tank fabrication",
+    "pembuatan storage tank",
     "tangki solar industri",
-    "tangki minyak",
-    "tangki industri",
-    "tangki storage",
-    "tangki custom",
-    "tangki gas LPG",
-    "tangki kapsul",
-    "tangki pendam",
-    "tangki volume 1",
-    "tangki bertekanan tinggi",
-    "tangki semi bottom",
-    "tangki full bottom",
-    "skidtank",
-    "pembuatan tangki migas",
-    "tangki penyimpanan",
-
-    // Keyword industri dan layanan
-    "pressure vessel",
+    "tangki avtur",
+    "tangki minyak industri",
+    "skid tank fabrication",
+    "pressure vessel fabrication",
     "piping fabrication",
-    "erection tank",
-    "EPC contractor",
-    "migas Indonesia",
-    "LNG tank",
-    "refinery tank",
-    "oil storage tank Indonesia",
+    "industrial tank manufacturer",
     "steel tank fabrication Indonesia",
-
-    // Keyword lokasi
-    "fabrikasi tangki Balikpapan",
-    "storage tank Bontang",
-    "kontraktor tangki migas Papua",
-    "fabrikasi tangki Sorong",
-    "tangki industri Sulawesi",
-    "pressure vessel Morowali",
-    "pembuatan tangki Timor-Leste",
-    "fabrikasi tangki migas Kalimantan",
+    "oil and gas fabrication",
+    "kontraktor fabrikasi industri",
+    "erection tank",
+    "tangki LPG",
+    "tangki custom",
+    "industrial fabrication Indonesia",
   ],
-  authors: [{ name: "Migas Stell" }],
+
+  authors: [
+    {
+      name: "Migas Stell",
+      url: SITE_URL,
+    },
+  ],
+
+  creator: "Migas Stell",
+  publisher: "Migas Stell",
+
+  alternates: {
+    canonical: "/",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+
   icons: {
     icon: "/images/logo-migasstell.png",
+    shortcut: "/images/logo-migasstell.png",
+    apple: "/images/logo-migasstell.png",
   },
+
   openGraph: {
-    title: "Migas Stell - Pembuatan Tangki Migas untuk Proyek Industri",
-    description:
-      "Layanan fabrikasi tangki migas Pertamina, tangki BBM, tangki avtur, tangki solar, skid tank, pressure vessel, piping di Kalimantan, Papua, Sulawesi & Timor-Leste.",
-    siteName: "Migas Stell",
     type: "website",
+    locale: "id_ID",
+    url: SITE_URL,
+    siteName: "Migas Stell",
+
+    title:
+      "Migas Stell | Jasa Fabrikasi Tangki dan Peralatan Industri",
+
+    description:
+      "Solusi fabrikasi tangki industri, storage tank, tangki BBM, skid tank, pressure vessel, dan piping untuk sektor migas, energi, dan manufaktur.",
+
+    images: [
+      {
+        url: "/images/hero-bg.png",
+        width: 1200,
+        height: 630,
+        alt: "Migas Stell - Fabrikasi Tangki dan Peralatan Industri",
+      },
+    ],
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title:
+      "Migas Stell | Fabrikasi Tangki dan Peralatan Industri",
+
+    description:
+      "Jasa fabrikasi tangki migas, storage tank, pressure vessel, skid tank, dan piping industri di Indonesia.",
+
     images: ["/images/hero-bg.png"],
   },
+
+  category: "Industrial Manufacturing",
 };
 
 export default function RootLayout({
